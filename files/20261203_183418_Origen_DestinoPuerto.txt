@@ -1,7 +1,0 @@
-Origen → Destino	Puerto
-Server 1 y 2 → BD	5432 (PostgreSQL) o 3306 (MySQL)
-Usuarios/proxy → Server 1	443 (o 8080 si el proxy va aparte)
-Server 1 y 2 → IQService (Windows)	5050 TLS
-Server 1 y 2 → AD	636 / 3269 (LDAPS y Global Catalog)
-Server 1 y 2 → Intelexion, Google, Okta	443
-Admins → los 3 servers	22 (SSH)
