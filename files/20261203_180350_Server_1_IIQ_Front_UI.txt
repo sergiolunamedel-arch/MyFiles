@@ -1,0 +1,19 @@
+Server 1 – IIQ Front (UI)
+
+CPU: 4 vCPU
+RAM: 16 GB
+Disco: 100 GB (SO 50 GB + /opt app y logs 50 GB)
+
+Server 2 – Back SailPoint (tareas: agregaciones, refresh, provisioning)
+
+CPU: 8 vCPU
+RAM: 32 GB
+Disco: 150 GB (SO 50 GB + /opt app, logs y staging 100 GB)
+
+Server 3 – BD (MySQL 8.4)
+
+CPU: 8 vCPU
+RAM: 32 GB
+Disco: 500 GB (SO 50 GB + datos 300 GB en volumen separado + backups 150 GB)
+
+SO: RHEL 8/9 en los tres. Java 17 en el 1 y el 2.
