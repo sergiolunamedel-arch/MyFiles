@@ -1,0 +1,26 @@
+En general va bien: RHEL 9.4, Java 17, MySQL 8.4 y el LB al frente. Pero hay varias cosas que corregir.
+
+Errores
+
+La flecha TCP 5050 entre Server 1 y 2 está mal. El 5050 es el puerto del IQService en Windows, no una conexión entre el Front y el Back. Esos dos no se hablan directo, se coordinan por la BD. Quita esa flecha, agrega el nodo Windows del IQService y dibuja 5050 desde Server 1 y desde Server 2 hacia ese nodo.
+Los tres servidores tienen el mismo hostname (QRO-ALE-PKCM000). Supongo que es un placeholder, pero cada uno necesita su nombre.
+Recursos muy bajos. Le pusieron 2 vCPU y 8 GB a los tres. Con 8 GB, el heap de Java queda en unos 4 GB, y eso se queda corto para agregaciones de miles de cuentas, sobre todo en el Back. Lo que te recomendé fue:
+Front: 4 vCPU / 16 GB
+Back: 8 vCPU / 32 GB
+BD: 8 vCPU / 32 GB
+
+Como mínimo aceptable, 4 vCPU / 16 GB en los tres.
+
+Falta en el diagrama
+
+Disco: ni capacidad ni particiones. Pide /opt, /var y /mysqldata con buen tamaño.
+Servidor de aplicaciones: ¿Tomcat como en QA o JBoss como el producción actual? Especifícalo con versión.
+Rol de cada server (Front, Back, BD) en la etiqueta.
+Salidas de Server 1 y 2: AD 636/3269, Intelexion/Google/Okta 443 y SSH 22 para administración.
+IPs reales: 127.0.0.x son direcciones de loopback, solo sirven como placeholder.
+
+Para confirmar
+
+LB → Server 1 por 443: Tomcat escucha en 8080. Hay dos opciones: que el LB mande a 8080, o poner nginx en el Front como en QA. Define cuál.
+Certificado para selfservice-iga.bancobase.com: lo cubre el wildcard de bancobase.com. ¿Lo pones en el LB o en el server?
+Okta: la app SAML de producción tendrá que usar ese hostname en el Entity ID y el ACS URL.
