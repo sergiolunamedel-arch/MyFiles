@@ -1,0 +1,69 @@
+[motores] preparando SonarScanner CLI (IaC — envía el análisis al SonarQube local)…
+[motores] descargando SonarScanner CLI desde origen oficial…
+[motores] SonarScanner CLI: 55 MB, SHA256 verificado ✓
+[motores] SonarScanner CLI listo ✓ (8.1.0.6389, SonarSource (verificado))
+[estático] 2 carpetas/archivos — se genera UN reporte consolidado:
+[estático]    1. C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-rcpt-delivery
+[estático]    2. C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-request-management
+[estático] pipeline: CODE+SCA+SECRETS
+[estático] salida → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets
+[snyk] CLI lista (1.1309.1)
+[estático] ejecutando 3 etapas en paralelo
+[sca] carpeta 1/2: C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-rcpt-delivery
+[code] carpeta 1/2: C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-rcpt-delivery
+[secretos] ejecutando escaneo de secretos…
+[gitleaks] $ C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\tools\gitleaks\8.30.1\gitleaks.exe dir C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-rcpt-delivery --report-format json --report-path …
+[gitleaks] 0 hallazgo(s)
+[secretos] escaneando C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-rcpt-delivery
+[secretos] capa git-secrets activa (C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\tools\gitsecrets\1.3.0\git-secrets)
+[snyk] organizaciones de la empresa disponibles para esta cuenta: «Banco Base-default» (7c545e26-1865-4ce9-a2e5-2b8c1c215e62)
+[escaneo] $ snyk test --all-projects --detection-depth=10 --strict-out-of-sync=false --skip-unresolved --org=7c545e26-1865-4ce9-a2e5-2b8c1c215e62 --json  (cwd=C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-rcpt-delivery)
+[escaneo] $ snyk code test --org=7c545e26-1865-4ce9-a2e5-2b8c1c215e62 --json  (cwd=C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-rcpt-delivery)
+[escaneo][diag] respuesta de error de Snyk (detalle completo — ayuda a distinguir un problema de versión/organización/proxy de uno del código): {
+  "ok": false,
+  "error": "failed to get dependency graph: failed to get dependencies for all 1 potential projects.\n\nFailed to get dependencies for all 1 potential projects.\n\nC:\\Users\\dramost\\Documents\\MS\\gfb-at-servicing-middle-ms-rcpt-delivery\\pom.xml:\nChild process failed with exit code: 1.\nRun in debug mode (-d) to see STDERR and STDOUT.\nSTDERR:\nGet-Content : No se encuentra la ruta de acceso \r\n'C:\\Users\\dramost\\Documents\\MS\\gfb-at-servicing-middle-ms-rcpt-delivery\\.mvn\\wrapper\\maven-wrapper.properties' porque \r\nno existe.\r\nEn l�nea: 54 Car�cter: 21\r\n+ ... utionUrl = (Get-Content -Raw \"$scriptDir/.mvn/wrapper/maven-wrapper.p ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : ObjectNotFound: (C:\\Users\\dramos...pper.properties:String) [Get-Content], ItemNotFoundEx \r\n   ception\r\n    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand\r\n \r\nCannot start maven from wrapper  \r\n",
+  "path": "C:\\Users\\dramost\\Documents\\MS\\gfb-at-servicing-middle-ms-rcpt-delivery"
+}
+[escaneo][diag] binario snyk: C:\Users\dramost\AppData\Local\snyk\bin\snyk.EXE  versión: 1.1309.1
+[sca] ⚠ gfb-at-servicing-middle-ms-rcpt-delivery: El escaneo SCA no pudo analizar el objetivo (nada escaneable aquí): failed to get dependency graph: failed to get dependencies for all 1 potential projects.
+
+Failed to get dependencies for all 1 potential projects.
+
+C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-rcpt-delivery\pom.xml:
+Chil
+[sca] carpeta 2/2: C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-request-management
+[escaneo] $ snyk test --all-projects --detection-depth=10 --strict-out-of-sync=false --skip-unresolved --org=7c545e26-1865-4ce9-a2e5-2b8c1c215e62 --json  (cwd=C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-request-management)
+[escaneo] JSON crudo → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets\01_gfb-at-servicing-middle-ms-rcpt-delivery\snyk_code.json
+[code] carpeta 2/2: C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-request-management
+[escaneo] $ snyk code test --org=7c545e26-1865-4ce9-a2e5-2b8c1c215e62 --json  (cwd=C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-request-management)
+[secretos] motor integrado: 132 archivo(s) vistos · 132 escaneados · omitidos 0 por tipo, 0 demasiado grandes, 0 binarios, 0 ilegibles · 0 por nombre de archivo · 1 por entropía
+[secretos] listo — 13 hallazgo(s) en 132 archivo(s) en 28.0s
+[gitleaks] $ C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\tools\gitleaks\8.30.1\gitleaks.exe dir C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-request-management --report-format json --report-path …
+[gitleaks] 0 hallazgo(s)
+[secretos] escaneando C:\Users\dramost\Documents\MS\gfb-at-servicing-middle-ms-request-management
+[secretos] capa git-secrets activa (C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\tools\gitsecrets\1.3.0\git-secrets)
+[escaneo] JSON crudo → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets\02_gfb-at-servicing-middle-ms-request-management\snyk_code.json
+[escaneo] SCA vulnerabilidades totales: 140
+[escaneo] JSON crudo → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets\02_gfb-at-servicing-middle-ms-request-management\snyk_test.json
+[sca] cobertura: 1 proyecto(s) analizado(s), 104 dependencia(s)
+[estático] sca falló: SnykScanError('SCA: 1 de 2 carpeta(s) no se pudieron analizar — gfb-at-servicing-middle-ms-rcpt-delivery: El escaneo SCA no pudo analizar el objetivo (nada escaneable aquí): failed to get dependency graph: failed to get dependencies for all 1 potential projects.\n\nFailed to get dependencies for all 1 potential projects.\n\nC:\\U')
+[secretos] motor integrado: 105 archivo(s) vistos · 105 escaneados · omitidos 0 por tipo, 0 demasiado grandes, 0 binarios, 0 ilegibles · 0 por nombre de archivo · 0 por entropía
+[secretos] listo — 11 hallazgo(s) en 105 archivo(s) en 21.2s
+[secretos] 24 hallazgo(s) en 237 archivo(s) de 2 carpeta(s)
+[estático] ⚠ SCA no se completó — el resultado es INCOMPLETO, no lo interprete como un escaneo limpio.
+[estado] resultado sca guardado en el histórico acumulado
+[estado] resultado code guardado en el histórico acumulado
+[estado] resultado secrets guardado en el histórico acumulado
+[triage] 177 hallazgo(s) con evidencia · 0 con recorrido fuente → vulnerabilidad
+[servicenow] ServiceNow rechazó la cuenta de integración — se omite el ticket. Avise a Ciberseguridad.
+[gate] INCOMPLETE  (critical=19 high=64 medium=77 low=17 secrets_crit_high=4)  — SCA no se completó; vuelva a ejecutar antes de tomarlo como FAIL
+[triage] visor HTML → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets\triage.html
+[reporte] HTML → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets\code+sca+secrets+dramost_20261209.html
+[reporte] CSV (ZIP) → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets\code+sca+secrets+dramost_20261209.zip
+[reporte] Secretos HTML → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets\code+sca+secrets+dramost_20261209_secrets.html
+[reporte] SARIF unificado → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets\findings.sarif
+[reporte] JSON unificado → C:\Users\dramost\Downloads\ScannerBase_1.0.5\ScannerBase\Reports\_unscoped\report_20261209_123956_code+sca+secrets\findings_unified.json
+[historial] registrado — remediadas 0, nuevas 0 desde el último CODE+SCA+SECRETS
+apps-fileview.texmex_20261116.06_p3
+failSnyk.txt
+Mostrando failSnyk.txt
