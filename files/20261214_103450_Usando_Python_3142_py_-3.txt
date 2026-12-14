@@ -1,0 +1,39 @@
+Usando Python 3.14.2  [py -3]
+La version de Python cambio (3.13.15 -> 3.14.2); se recrea .build-venv...
+AVISO: no se encontro la carpeta images\ ; el .exe saldra sin logo ni icono.
+560 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+561 INFO: Python: 3.14.2
+705 INFO: Platform: Windows-11-10.0.26200-SP0
+705 INFO: Python environment: C:\Users\slunam\Documents\Cert Discovery\0.4\.build-venv
+723 INFO: Removing temporary files and cleaning cache in C:\Users\slunam\AppData\Local\pyinstaller
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\slunam\Documents\Cert Discovery\0.4\.build-venv\Lib\site-packages\PyInstaller\__main__.py", line 321, in <module>
+    run()
+    ~~~^^
+  File "C:\Users\slunam\Documents\Cert Discovery\0.4\.build-venv\Lib\site-packages\PyInstaller\__main__.py", line 215, in run
+    run_build(pyi_config, spec_file, **vars(args))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\slunam\Documents\Cert Discovery\0.4\.build-venv\Lib\site-packages\PyInstaller\__main__.py", line 70, in run_build
+    PyInstaller.building.build_main.main(pyi_config, spec_file, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\slunam\Documents\Cert Discovery\0.4\.build-venv\Lib\site-packages\PyInstaller\building\build_main.py", line 1275, in main
+    build(specfile, distpath, workpath, clean_build)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\slunam\Documents\Cert Discovery\0.4\.build-venv\Lib\site-packages\PyInstaller\building\build_main.py", line 1168, in build
+    shutil.rmtree(f)
+    ~~~~~~~~~~~~~^^^
+  File "C:\Users\slunam\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\slunam\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py", line 711, in _rmtree_unsafe
+    onexc(os.rmdir, path, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\slunam\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py", line 707, in _rmtree_unsafe
+    os.rmdir(path)
+    ~~~~~~~~^^^^^^
+PermissionError: [WinError 5] Acceso denegado: 'C:\\Users\\slunam\\Documents\\Cert Discovery\\0.4\\build\\CertDiscovery\\localpycs'
+
+Fallo la compilacion. Revise los mensajes de arriba.
+Presione una tecla para continuar . . .
