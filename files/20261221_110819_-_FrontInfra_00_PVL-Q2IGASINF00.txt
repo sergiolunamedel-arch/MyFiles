@@ -1,4 +1,0 @@
-- **Front/Infra 00**: PVL-Q2IGASINF00 - 10.52.4.116 (Linux)
-- **Front/Infra 01**: PVL-Q2IGASINF01 - 10.52.4.117 (Linux)
-- **IQService**: PVW-Q2IGASINF02 - 10.52.4.118 (Windows)
-- **PGS 00**: PVL-Q2IGASPGS00 - 10.52.4.119 (Linux)
