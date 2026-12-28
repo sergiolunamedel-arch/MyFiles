@@ -1,0 +1,52 @@
+[slunam@PVL-Q2IGASINF00 ~]$ cd /opt/sailpoint/staging/
+[slunam@PVL-Q2IGASINF00 staging]$ ls -lh
+total 758M
+-rw-r--r--. 1 slunam slunam  289 Dec 21 09:51 identityiq-9.0-CHECKSUM.txt
+-rw-r--r--. 1 slunam slunam 758M Dec 21 10:18 identityiq-9.0.zip
+[slunam@PVL-Q2IGASINF00 staging]$ cat identityiq-9.0-CHECKSUM.txt
+Hash: SHA256
+
+a3b44a83582e1d174fd770cee4a1775e0b200a0a8b1c7a259883b61c0c079286  identityiq-9.0.zip
+1f315e2447c2a5ad94a2bb1e42bcb8ad159cebcad43086d873f702fe65e711d8  identityiq-CloudGateway-9.0.zip
+7b947d070da9c961eca5e6701b8dafc3e54fb98bdae026adb8a6074406271d34  identityiq-doc-9.0.zip[slunam@PVL-Q2IGASINF00 staging]$ sha256sum identityiq-9.0
+sha256sum: identityiq-9.0: No such file or directory
+[slunam@PVL-Q2IGASINF00 staging]$ sha256sum identityiq-9.0.zip
+a3b44a83582e1d174fd770cee4a1775e0b200a0a8b1c7a259883b61c0c079286  identityiq-9.0.zip
+[slunam@PVL-Q2IGASINF00 staging]$ cat /etc/redhat-release
+Red Hat Enterprise Linux release 9.9 (Plow)
+[slunam@PVL-Q2IGASINF00 staging]$ df -h
+Filesystem                   Size  Used Avail Use% Mounted on
+devtmpfs                     7.7G     0  7.7G   0% /dev
+tmpfs                        7.7G     0  7.7G   0% /dev/shm
+tmpfs                        3.1G   17M  3.1G   1% /run
+efivarfs                     256K   57K  195K  23% /sys/firmware/efi/efivars
+/dev/mapper/vg--rhel-root     24G  6.2G   18G  26% /
+/dev/sda2                    960M  833M  128M  87% /boot
+/dev/mapper/vg--rhel-home    5.0G   68M  4.9G   2% /home
+/dev/mapper/vg--rhel-tmp     2.0G   47M  1.9G   3% /tmp
+/dev/mapper/vg--rhel-var      15G  1.6G   14G  11% /var
+/dev/sda1                    599M  7.7M  592M   2% /boot/efi
+tmpfs                        1.6G     0  1.6G   0% /run/user/1004
+/dev/mapper/vg_logs-lv_logs   49G   24K   47G   1% /IGAS_logs
+tmpfs                        1.6G     0  1.6G   0% /run/user/1013
+[slunam@PVL-Q2IGASINF00 staging]$ sudo -l
+[sudo] password for slunam:
+}Matching Defaults entries for slunam on PVL-Q2IGASINF00:
+    !visiblepw, always_set_home, match_group_by_gid, always_query_group_plugin, env_reset, env_keep="COLORS DISPLAY HOSTNAME HISTSIZE KDEDIR LS_COLORS",
+    env_keep+="MAIL PS1 PS2 QTDIR USERNAME LANG LC_ADDRESS LC_CTYPE", env_keep+="LC_COLLATE LC_IDENTIFICATION LC_MEASUREMENT LC_MESSAGES",
+    env_keep+="LC_MONETARY LC_NAME LC_NUMERIC LC_PAPER LC_TELEPHONE", env_keep+="LC_TIME LC_ALL LANGUAGE LINGUAS _XKB_CHARSET XAUTHORITY",
+    secure_path=/sbin\:/bin\:/usr/sbin\:/usr/bin
+
+User slunam may run the following commands on PVL-Q2IGASINF00:
+    (ALL) ALL, !/usr/sbin/visudo, !/bin/su, !/usr/bin/su, !/usr/sbin/useradd, !/usr/sbin/usermod, !/usr/sbin/groupadd, !/usr/sbin/groupmod
+[slunam@PVL-Q2IGASINF00 staging]$ getenforce
+Enforcing
+[slunam@PVL-Q2IGASINF00 staging]$ sudo systemctl is-active firewalld
+active
+[slunam@PVL-Q2IGASINF00 staging]$ java -version 2>&1 | head -1
+-bash: java: command not found
+[slunam@PVL-Q2IGASINF00 staging]$ id tomcat
+id: ‘tomcat’: no such user
+[slunam@PVL-Q2IGASINF00 staging]$ timedatectl | grep -E 'Time zone|synchronized'
+                Time zone: America/Monterrey (CST, -0600)
+System clock synchronized: no
