@@ -1,9 +1,0 @@
-En QA (QVL-M0SLPOMYS00), mira qué servidor de hora usa:
-bash
-grep -E '^(server|pool)' /etc/chrony.conf
-chronyc sources
-En INF00 e INF01:
-bash
-systemctl status chronyd --no-pager
-grep -E '^(server|pool)' /etc/chrony.conf
-chronyc sources
