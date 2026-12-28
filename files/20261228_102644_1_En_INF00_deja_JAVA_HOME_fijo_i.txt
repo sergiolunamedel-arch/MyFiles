@@ -1,0 +1,24 @@
+1. En INF00, deja JAVA_HOME fijo (igual que en QA, sección 2.3):
+
+bash
+sudo tee /etc/profile.d/java.sh <<'EOF'
+export JAVA_HOME=$(dirname $(dirname $(readlink -f $(which java))))
+export PATH=$JAVA_HOME/bin:$PATH
+EOF
+source /etc/profile.d/java.sh
+echo $JAVA_HOME
+rpm -q cups-libs
+
+JAVA_HOME debe apuntar a /usr/lib/jvm/java-17-openjdk-17.0.21.... El rpm -q es para que anotemos la versión de cups-libs que quedó.
+
+2. En INF01: repite lo de Java (cups-libs -39, luego java-17-openjdk-headless unzip) y el bloque de JAVA_HOME.
+
+3. Expande el instalador (en INF00, ya que estás ahí):
+
+bash
+cd /opt/sailpoint/staging
+unzip -q identityiq-9.0.zip -d identityiq-9.0
+ls identityiq-9.0
+find identityiq-9.0 -iname "*create_identityiq_tables*"
+find identityiq-9.0 -iname "*.war"
+ls -lh /opt/sailpoint/staging
