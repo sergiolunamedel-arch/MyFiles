@@ -1,0 +1,39 @@
+[slunam@PVL-Q2IGASINF00 ~]$ getent hosts MTY-TOB-PMDC003.dombase.net
+10.48.196.4     MTY-TOB-PMDC003.dombase.net
+[slunam@PVL-Q2IGASINF00 ~]$ sudo chronyd -Q 'server MTY-TOB-PMDC003.dombase.net iburst'
+[sudo] password for slunam:
+2026-12-28T17:17:56Z chronyd version 4.8 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +NTS +SECHASH +IPV6 +DEBUG)
+2026-12-28T17:17:56Z Disabled control of system clock
+2026-12-28T17:18:06Z No suitable source for synchronisation
+2026-12-28T17:18:06Z chronyd exiting
+[slunam@PVL-Q2IGASINF00 ~]$ sudo cp /etc/chrony.conf /etc/chrony.conf.orig
+[slunam@PVL-Q2IGASINF00 ~]$ ^[[200~sudo sed -i 's/^pool 2.rhel.pool.ntp.org iburst/#&/' /etc/chrony.conf
+-bash: $'\E[200~sudo': command not found
+[slunam@PVL-Q2IGASINF00 ~]$ ~
+-bash: /home/slunam: Is a directory
+[slunam@PVL-Q2IGASINF00 ~]$ }sudo sed -i 's/^pool 2.rhel.pool.ntp.org iburst/#&/' /etc/chrony.conf
+-bash: }sudo: command not found
+[slunam@PVL-Q2IGASINF00 ~]$ sudo sed -i 's/^pool 2.rhel.pool.ntp.org iburst/#&/' /etc/chrony.conf
+[slunam@PVL-Q2IGASINF00 ~]$ echo 'server MTY-TOB-PMDC003.dombase.net iburst' | sudo tee -a /etc/chrony.conf
+server MTY-TOB-PMDC003.dombase.net iburst
+[slunam@PVL-Q2IGASINF00 ~]$ sudo systemctl enable --now chronyd
+Created symlink /etc/systemd/system/multi-user.target.wants/chronyd.service → /usr/lib/systemd/system/chronyd.service.
+[slunam@PVL-Q2IGASINF00 ~]$ sleep 20
+[slunam@PVL-Q2IGASINF00 ~]$ chronyc sources -v
+
+  .-- Source mode  '^' = server, '=' = peer, '#' = local clock.
+ / .- Source state '*' = current best, '+' = combined, '-' = not combined,
+| /             'x' = may be in error, '~' = too variable, '?' = unusable.
+||                                                 .- xxxx [ yyyy ] +/- zzzz
+||      Reachability register (octal) -.           |  xxxx = adjusted offset,
+||      Log2(Polling interval) --.      |          |  yyyy = measured offset,
+||                                \     |          |  zzzz = estimated error.
+||                                 |    |           \
+MS Name/IP address         Stratum Poll Reach LastRx Last sample
+===============================================================================
+^? MTY-TOB-PMDC003.dombase.>     0   7     0     -     +0ns[   +0ns] +/-    0ns
+[slunam@PVL-Q2IGASINF00 ~]$ timedatectl | grep synchronized
+System clock synchronized: no
+[slunam@PVL-Q2IGASINF00 ~]$
+
+
