@@ -1,0 +1,20 @@
+Hola,
+
+Los servidores nuevos de SailPoint producción no logran sincronizar la hora con el NTP del dominio. Necesitamos la siguiente regla:
+
+Origen:
+- 10.52.4.116 (PVL-Q2IGASINF00)
+- 10.52.4.117 (PVL-Q2IGASINF01)
+- 10.52.4.118 (PVW-Q2IGASINF02)
+- 10.52.4.119 (PVL-Q2IGASPGS00)
+
+Destino: 10.48.196.4 (MTY-TOB-PMDC003.dombase.net)
+Puerto: UDP 123 (NTP)
+
+Evidencia: el nombre resuelve bien, pero chronyd no recibe respuesta ("No suitable source for synchronisation", reach 0). Hoy el reloj está desfasado unos 19 segundos, y el login con Okta (SAML) depende de que la hora esté sincronizada.
+
+Si desde ese segmento se debe usar otro servidor NTP, nos indican cuál y lo configuramos.
+
+Gracias,
+Sergio Luna
+Seguridad de Plataformas
