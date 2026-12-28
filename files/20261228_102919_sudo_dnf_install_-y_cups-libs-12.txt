@@ -1,0 +1,4 @@
+sudo dnf install -y cups-libs-1:2.3.3op2-39.el9_8.x86_64
+sudo dnf install -y java-17-openjdk-headless unzip
+java -version
+which unzip keytool
