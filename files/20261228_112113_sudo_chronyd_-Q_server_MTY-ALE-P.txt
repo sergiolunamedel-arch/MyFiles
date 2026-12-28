@@ -1,2 +1,0 @@
-sudo chronyd -Q 'server MTY-ALE-PMDC002.dombase.net iburst'
-sudo chronyd -Q 'server MTY-ALE-PMDC003.dombase.net iburst'
