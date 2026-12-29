@@ -1,0 +1,1233 @@
+[slunam@PVL-Q2IGASINF01 ~]$ sudo -u tomcat /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin/iiq console
+adding exports for Java 17
+iiq.hostname : PVL-Q2IGASINF01-console
+> import init.xml
+
+Including File: WEB-INF/config/authorization.xml
+SPRight:FullAccessCertifications
+SPRight:CertifyAllCertifications
+SPRight:ViewIdentity
+SPRight:SetIdentityAttribute
+SPRight:SetIdentityPassword
+SPRight:SetIdentityForwarding
+SPRight:SetIdentityCapability
+SPRight:SetIdentityControlledScope
+SPRight:DeleteIdentityLink
+SPRight:MoveIdentityLink
+SPRight:DeleteIdentitySnapshot
+SPRight:MonitorIdentityHistory
+SPRight:MonitorIdentityPolicy
+SPRight:MonitorIdentityActivity
+SPRight:MonitorIdentityEvents
+SPRight:SetIdentityRights
+SPRight:SetIdentityRole
+SPRight:EditIdentityEntDates
+SPRight:UnlockIdentity
+SPRight:ViewRiskScoreChart
+SPRight:ViewApplicationRiskScoreChart
+SPRight:ViewApplication
+SPRight:ManageApplication
+SPRight:ViewRole
+SPRight:ManageRole
+SPRight:FullAccessRoleMining
+SPRight:FullAccessGroup
+SPRight:FullAccessActivityCategory
+SPRight:ViewPolicy
+SPRight:ManagePolicy
+SPRight:FullAccessIdentityRiskModel
+SPRight:FullAccessApplicationRiskModel
+SPRight:FullAccessWorkflows
+SPRight:FullAccessIdentityTriggers
+SPRight:ManageITRoles
+SPRight:ManageBusinessRoles
+SPRight:ManageOrganizationalRoles
+SPRight:ManageEntitlementRoles
+SPRight:FullAccessCertificationSchedule
+SPRight:FullAccessTask
+SPRight:ReadTaskResults
+SPRight:IQServicePublicKeyExchangeTask
+SPRight:SyncEncryptedDataTask
+SPRight:ViewGroupCertification
+SPRight:ViewActivity
+SPRight:ViewCertifications
+SPRight:ViewAccountGroups
+SPRight:ViewPopulations
+SPRight:ViewGroups
+SPRight:ViewAuditLog
+SPRight:FullAccessReport
+SPRight:DeleteSignOffResult
+SPRight:FullAccessIdentityCorrelation
+SPRight:ViewProcessInstrumentation
+SPRight:ViewIdentityRequest
+SPRight:ViewSyslog
+SPRight:ViewLink
+SPRight:FullAccessApplicationActivityReport
+SPRight:FullAccessBusinessRoleReport
+SPRight:FullAccessBusinessRoleCompositionReport
+SPRight:FullAccessBusinessRoleMembershipReport
+SPRight:FullAccessRoleEntitlementsReport
+SPRight:FullAccessWorkItemReport
+SPRight:FullAccessMitigationReport
+SPRight:FullAccessViolationReport
+SPRight:FullAccessRemediationProgressReport
+SPRight:FullAccessManagerCertificationReport
+SPRight:FullAccessApplicationOwnerCertificationReport
+SPRight:FullAccessApplicationAccountAttributesReport
+SPRight:FullAccessAdvancedCertificationReport
+SPRight:FullAccessCertificationDecisionReport
+SPRight:FullAccessApplicationCentricCertificationReport
+SPRight:FullAccessUncorrelatedIdentitiesReport
+SPRight:FullAccessIdentityApplicationRiskReport
+SPRight:FullAccessApplicationUserReport
+SPRight:FullAccessApplicationReport
+SPRight:FullAccessUserReport
+SPRight:FullAccessApplicationRiskReport
+SPRight:FullAccessApplicationStatusReport
+SPRight:FullAccessIdentityRiskReport
+SPRight:FullAccessIdentityRoleReport
+SPRight:FullAccessIdentityEntitlementReport
+SPRight:FullAccessAccountGroupMembershipReport
+SPRight:FullAccessRoleChangeMgmtReport
+SPRight:FullAccessEntitlementRequestStatusReport
+SPRight:FullAccessAccountRequestStatusReport
+SPRight:FullAccessAttributeRequestStatusReport
+SPRight:FullAccessIdentityCubeSummaryReport
+SPRight:FullAccessIdentityEffectiveAccessReport
+SPRight:FullAccessEntitlementOwnerAccessReviewReport
+SPRight:FullAccessCertificationSignoffReport
+SPRight:FullAccessEnvironmentInformationReport
+SPRight:FullAccessProvisioningTransactionReport
+SPRight:FullAccessProvisioningTransactionDetailedReport
+SPRight:FullAccessTargetedAccessReviewReport
+SPRight:FullAccessConnectivityInformationReport
+SPRight:FullAccessCapabilitiesReport
+SPRight:FullAccessPolicyViolation
+SPRight:FullAccessIdentityRisk
+SPRight:FullAccessApplicationRisk
+SPRight:FullAccessWorkItems
+SPRight:FullAccessRequest
+SPRight:FullAccessIdentityRequest
+SPRight:FullAccessLoginConfig
+SPRight:FullAccessIdentityMapping
+SPRight:FullAccessAccountMapping
+SPRight:FullAccessSystemConfig
+SPRight:FullAccessDynamicScope
+SPRight:ViewQuickLinks
+SPRight:ManageScope
+SPRight:ViewScope
+SPRight:FullAccessTimePeriod
+SPRight:FullAccessAuditConfig
+SPRight:FullAccessAboutPage
+SPRight:FullAccessDebugPage
+SPRight:FullAccessMemoryPage
+SPRight:FullAccessBeansPage
+SPRight:FullAccessThreadsPage
+SPRight:FullAccessMetersPage
+SPRight:FullAccessLoggingPage
+SPRight:FullAccessDatabasePage
+SPRight:ViewAccessAboutPage
+SPRight:ViewAccessDebugPage
+SPRight:ViewAccessMemoryPage
+SPRight:ViewAccessCachesPage
+SPRight:ViewAccessCountPage
+SPRight:ViewAccessBeansPage
+SPRight:ViewAccessThreadsPage
+SPRight:ViewAccessMetersPage
+SPRight:ViewAccessMetersGridPage
+SPRight:ViewAccessLoggingPage
+SPRight:ViewAccessDatabasePage
+SPRight:ViewAccessConnectionsPage
+SPRight:ManageWorkgroup
+SPRight:SetWorkgroupCapability
+SPRight:SetWorkgroupControlledScope
+SPRight:ViewWorkgroup
+SPRight:WebServices
+SPRight:PingWebService
+SPRight:GetConfigurationWebService
+SPRight:CheckRolePoliciesWebService
+SPRight:RolesAssignablePermitsWebService
+SPRight:ShowIdentityWebService
+SPRight:GetIdentityListWebService
+SPRight:CheckAuthorizationWebService
+SPRight:GetTaskResultStatusWebService
+SPRight:GetLinksWebService
+SPRight:CheckPasswordPolicyWebService
+SPRight:IdentityCreateWebService
+SPRight:AggregateAccountWebService
+SPRight:LaunchWorkflowWebService
+SPRight:CancelWorkflowWebService
+SPRight:RemoteLoginWebService
+SPRight:PasswordInterceptWebService
+SPRight:IdentityCreateOrUpdateWebService
+SPRight:GetWorkItemCountWebService
+SPRight:GetIdentityNameByLinkWebService
+SPRight:ManageRules
+SPRight:EditScripts
+SPRight:ManageHelpDeskRequests
+SPRight:FullAccessPasswordManagementReport
+SPRight:ManagedAttributePropertyAdministrator
+SPRight:ManagedAttributeProvisioningAdministrator
+SPRight:FullAccessForms
+SPRight:ViewAttributeDetails
+SPRight:ReadSCIMResourceType
+SPRight:ReadSCIMSchema
+SPRight:ReadSCIMUser
+SPRight:CreateSCIMUser
+SPRight:UpdateSCIMUser
+SPRight:DeleteSCIMUser
+SPRight:ReadSCIMApplication
+SPRight:ReadSCIMEntitlement
+SPRight:ReadSCIMRole
+SPRight:ReadSCIMAccount
+SPRight:CreateSCIMAccount
+SPRight:UpdateSCIMAccount
+SPRight:DeleteSCIMAccount
+SPRight:CreateSCIMAlert
+SPRight:ReadSCIMAlert
+SPRight:ReadSCIMWorkflow
+SPRight:ReadSCIMTaskResult
+SPRight:ReadSCIMObjectConfig
+SPRight:ReadSCIMLaunchedWorkflow
+SPRight:CreateSCIMLaunchedWorkflow
+SPRight:ReadSCIMPolicyViolation
+SPRight:ReadSCIMCheckedPolicyViolation
+SPRight:CreateSCIMCheckedPolicyViolation
+SPRight:CertificationCampaignsWidget
+SPRight:FullAccessProvisioningTransaction
+SPRight:ViewProvisioningTransaction
+SPRight:FullAccessOAuthClientConfiguration
+SPRight:ViewOAuthClientConfiguration
+SPRight:FullAccessPlugin
+SPRight:ViewAlert
+SPRight:FullAccessAlertDefinition
+SPRight:ViewAlertDefinition
+SPRight:ViewTaskManagement
+SPRight:FullAccessTaskManagement
+SPRight:ViewEnvironmentMonitoring
+SPRight:FullAccessEnvironmentMonitoring
+SPRight:FullAccessBatchRequest
+SPRight:ImportFromFile
+SPRight:ManageMetavSchedule
+SPRight:ViewMetavSchedule
+SPRight:ListMetavCampaign
+SPRight:ManageMetavCampaign
+SPRight:ViewMetavCampaignSummary
+SPRight:ListAllMetavSet
+SPRight:ViewMetavSet
+SPRight:ValidateMetavSet
+Capability:SystemAdministrator
+Capability:ApplicationAdministrator
+Capability:WorkItemAdministrator
+Capability:IdentityRequestAdministrator
+Capability:PasswordAdministrator
+Capability:WorkgroupAdministrator
+Capability:ITRoleAdministrator
+Capability:EntitlementRoleAdministrator
+Capability:BusinessRoleAdministrator
+Capability:OrganizationalRoleAdministrator
+Capability:RoleAdministrator
+Capability:PolicyAdministrator
+Capability:ComplianceOfficer
+Capability:Auditor
+Capability:SignOffAdministrator
+Capability:TaskResultsViewer
+Capability:IdentityAdministrator
+Capability:IdentityCorrelationAdministrator
+Capability:CertificationAdministrator
+Capability:WebServicesExecutor
+Capability:RuleAdministrator
+Capability:HelpDesk
+Capability:AccessManager
+Capability:ManagedAttributePropertyAdmin
+Capability:ManagedAttributeProvisioningAdmin
+Capability:SyslogAdministrator
+Capability:FormAdministrator
+Capability:PluginAdministrator
+Capability:SCIMExecutor
+Capability:AlertAdministrator
+Capability:ViewAdminConsole
+Capability:FullAccessAdminConsole
+Capability:DebugPagesReadOnlyAccess
+Capability:MetaCampaignOfficer
+Capability:MetaCampaignAdministrator
+Including File: WEB-INF/config/dataextract/authorization-dataextract.xml
+SPRight:FullAccessDataExtractConfiguration
+Capability:DataExtractAdministrator
+Including File: WEB-INF/config/accesshistory/authorization-accesshistory.xml
+SPRight:AccessHistoryFullAccessConfiguration
+SPRight:AccessHistoryViewIdentityHistory
+SPRight:AccessHistoryExportIdentityHistory
+Capability:AccessHistoryAdministrator
+Including File: WEB-INF/config/defaultPasswordPolicies.xml
+PasswordPolicy:RACF Default Password Policy
+Including File: WEB-INF/config/connectorRegistry.xml
+Including File: WEB-INF/config/connector/ACF2-Full.xml
+Including File: WEB-INF/config/connector/ActiveDirectory-Direct.xml
+Including File: WEB-INF/config/connector/ADAM-Direct.xml
+Including File: WEB-INF/config/connector/AirWatchConnector.xml
+Including File: WEB-INF/config/connector/AIX-Direct.xml
+Including File: WEB-INF/config/connector/AzureADConnector.xml
+Including File: WEB-INF/config/connector/AzureDevOpsConnector.xml
+Including File: WEB-INF/config/connector/AtlassianDataCenter.xml
+Including File: WEB-INF/config/connector/BMCITSM-Direct.xml
+Including File: WEB-INF/config/connector/BMCRemedy-Direct.xml
+Including File: WEB-INF/config/connector/Box.xml
+Including File: WEB-INF/config/connector/BusinessCentralConnector.xml
+Including File: WEB-INF/config/connector/CloudGateway.xml
+Including File: WEB-INF/config/connector/Coupa.xml
+Including File: WEB-INF/config/connector/Databricks.xml
+Including File: WEB-INF/config/connector/IBMDB2.xml
+Including File: WEB-INF/config/connector/DelimitedFile.xml
+Including File: WEB-INF/config/connector/DropBox.xml
+Including File: WEB-INF/config/connector/GoToMeeting.xml
+Including File: WEB-INF/config/connector/IBMLotusDomino-Direct.xml
+Including File: WEB-INF/config/connector/IBMTivoliAccessManager.xml
+Including File: WEB-INF/config/connector/IBMTivoliDS-Direct.xml
+Including File: WEB-INF/config/connector/IBMTivoliIdentityManager.xml
+Including File: WEB-INF/config/connector/JackHenry.xml
+Including File: WEB-INF/config/connector/JDBC.xml
+Including File: WEB-INF/config/connector/LDAP.xml
+Including File: WEB-INF/config/connector/LDIF.xml
+Including File: WEB-INF/config/connector/Linux-Direct.xml
+Including File: WEB-INF/config/connector/Logical.xml
+Including File: WEB-INF/config/connector/Mainframe.xml
+Including File: WEB-INF/config/connector/MicrosoftSharePointOnline.xml
+Including File: WEB-INF/config/connector/MicrosoftSharePointServer.xml
+Including File: WEB-INF/config/connector/MicrosoftSQLServer-Direct.xml
+Including File: WEB-INF/config/connector/NetSuite.xml
+Including File: WEB-INF/config/connector/NovelleDirectory-Direct.xml
+Including File: WEB-INF/config/connector/Okta.xml
+Including File: WEB-INF/config/connector/OpenLDAP-Direct.xml
+Including File: WEB-INF/config/connector/OracleE-Business.xml
+Including File: WEB-INF/config/connector/OracleDatabase-Direct.xml
+Including File: WEB-INF/config/connector/OracleIdentityManager.xml
+Including File: WEB-INF/config/connector/OracleInternetdirectory-Direct.xml
+Including File: WEB-INF/config/connector/PeopleSoft-Direct.xml
+Including File: WEB-INF/config/connector/RACF.xml
+Including File: WEB-INF/config/connector/RACF-Full.xml
+Including File: WEB-INF/config/connector/RACFLDAP.xml
+Including File: WEB-INF/config/connector/RemedyForce.xml
+Including File: WEB-INF/config/connector/RSAAceServer-Direct.xml
+Including File: WEB-INF/config/connector/RuleBasedFileParser.xml
+Including File: WEB-INF/config/connector/Salesforce.xml
+Including File: WEB-INF/config/connector/SAP-Direct.xml
+Including File: WEB-INF/config/connector/SAPHANA.xml
+Including File: WEB-INF/config/connector/SAPHR_HCM.xml
+Including File: WEB-INF/config/connector/SAPPortal-UMWebService.xml
+Including File: WEB-INF/config/connector/SCIM.xml
+Including File: WEB-INF/config/connector/SAPConcur.xml
+Including File: WEB-INF/config/connector/SCIM2.0.xml
+Including File: WEB-INF/config/connector/SecurityIQ.xml
+Including File: WEB-INF/config/connector/ServiceNow.xml
+Including File: WEB-INF/config/connector/Siebel.xml
+Including File: WEB-INF/config/connector/Solaris-Direct.xml
+Including File: WEB-INF/config/connector/SQLLoader.xml
+Including File: WEB-INF/config/connector/Sybase-Direct.xml
+Including File: WEB-INF/config/connector/TopSecret.xml
+Including File: WEB-INF/config/connector/TopSecret-Full.xml
+Including File: WEB-INF/config/connector/TopSecretLDAP.xml
+Including File: WEB-INF/config/connector/Unix.xml
+Including File: WEB-INF/config/connector/Webex.xml
+Including File: WEB-INF/config/connector/WindowsLocal-Direct.xml
+Including File: WEB-INF/config/connector/XMLConnector.xml
+Including File: WEB-INF/config/connector/GoogleAppsDirect.xml
+Including File: WEB-INF/config/connector/OracleApplicationsHRMS-Direct.xml
+Including File: WEB-INF/config/connector/Duo.xml
+Including File: WEB-INF/config/connector/PeopleSoftHRMS.xml
+Including File: WEB-INF/config/connector/SAPGRC.xml
+Including File: WEB-INF/config/connector/IBMi.xml
+Including File: WEB-INF/config/connector/WebServices.xml
+Including File: WEB-INF/config/connector/Workday.xml
+Including File: WEB-INF/config/connector/WorkdayAccounts.xml
+Including File: WEB-INF/config/connector/AWS.xml
+Including File: WEB-INF/config/connector/SuccessFactors.xml
+Including File: WEB-INF/config/connector/SAPS4HANACloud.xml
+Including File: WEB-INF/config/connector/SQLLoader.xml
+Including File: WEB-INF/config/connector/Slack.xml
+Including File: WEB-INF/config/connector/Zoom.xml
+Including File: WEB-INF/config/connector/MongoDBAtlasDatabase.xml
+Including File: WEB-INF/config/connector/MongoDBAtlas.xml
+Including File: WEB-INF/config/connector/Atlassian.xml
+Including File: WEB-INF/config/connector/OracleERPCloud.xml
+Including File: WEB-INF/config/connector/Zendesk.xml
+Including File: WEB-INF/config/connector/DynamicsFinanceOperationsConnector.xml
+Including File: WEB-INF/config/connector/DynamicsCRM.xml
+Including File: WEB-INF/config/connector/Meditech.xml
+Including File: WEB-INF/config/connector/OracleFusionHCMAccounts.xml
+Including File: WEB-INF/config/connector/Snowflake.xml
+Including File: WEB-INF/config/connector/OracleEPMCloud-AR.xml
+Including File: WEB-INF/config/connector/OracleEPMCloud-FCCS.xml
+Including File: WEB-INF/config/connector/OracleEPMCloud-NR.xml
+Including File: WEB-INF/config/connector/OracleEPMCloud-Planning.xml
+Including File: WEB-INF/config/connector/OracleHCMCloud.xml
+Including File: WEB-INF/config/connector/MSAzureSQLDatabase.xml
+Including File: WEB-INF/config/connector/SAPFieldglass.xml
+Including File: WEB-INF/config/connector/IvantiCherwell.xml
+Including File: WEB-INF/config/connector/UKGPro.xml
+Including File: WEB-INF/config/connector/SuccessFactorsLMS.xml
+Including File: WEB-INF/config/connector/GuidewirePolicyCenter.xml
+Including File: WEB-INF/config/connector/SAPAnalyticsCloud.xml
+Including File: WEB-INF/config/connector/GuidewireBillingCenter.xml
+Including File: WEB-INF/config/connector/GuidewireClaimCenter.xml
+Including File: WEB-INF/config/connector/GuidewireContactManager.xml
+Including File: WEB-INF/config/connector/WebexControlHub.xml
+Including File: WEB-INF/config/connector/VerityStream-CredentialStream.xml
+Including File: WEB-INF/config/connector/SAPAriba.xml
+Including File: WEB-INF/config/connector/SAPCommerceCloud.xml
+Including File: WEB-INF/config/connector/SAPIBP.xml
+Including File: WEB-INF/config/connector/SAPSalesServiceCloud.xml
+Including File: WEB-INF/config/connector/SAPBTP.xml
+Including File: WEB-INF/config/connector/OnGuard.xml
+Including File: WEB-INF/config/connector/AWSIdentityCenter.xml
+Including File: WEB-INF/config/connector/Workiva.xml
+Including File: WEB-INF/config/connector/SAPIdentityDirectory.xml
+Including File: WEB-INF/config/connector/WorkdayStudents.xml
+Including File: WEB-INF/config/connector/SAPIAG.xml
+Including File: WEB-INF/config/connector/Nerm.xml
+Merging Configuration:ConnectorRegistry
+Merging Configuration:ConnectorRegistry
+Including File: WEB-INF/config/connectorRegistryCAConnectors.xml
+Including File: WEB-INF/config/connector/Cerner.xml
+Including File: WEB-INF/config/connector/EPIC.xml
+Including File: WEB-INF/config/connector/EPIC-SER.xml
+Including File: WEB-INF/config/connector/GECentricity.xml
+Including File: WEB-INF/config/scimConfiguration.xml
+Configuration:SCIMConfiguration
+Configuration:ActivityCollectorRegistry
+Configuration:ActivityCollectorConfigPageRegistry
+Configuration:TargetCollectorRegistry
+Configuration:ProvisioningTargetCollectorRegistry
+Configuration:ApplicationTargetCollectorRegistry
+Configuration:SystemConfiguration
+Configuration:TeamsSAML
+Merging ObjectConfig:Identity
+ObjectConfig:Identity
+ObjectConfig:Link
+Identity:spadmin
+Identity:AttributeSyncWorkGroup
+UIConfig:UIConfig
+RightConfig:RightConfig
+Merging ScoreConfig:ScoreConfig
+ScoreConfig:ScoreConfig
+ObjectConfig:Bundle
+ObjectConfig:Application
+ObjectConfig:ManagedAttribute
+ObjectConfig:Target
+ObjectConfig:Alert
+ObjectConfig:Server
+TimePeriod:first_quarter
+TimePeriod:second_quarter
+TimePeriod:third_quarter
+TimePeriod:fourth_quarter
+TimePeriod:holidays
+TimePeriod:weekdays
+TimePeriod:weekends
+TimePeriod:office_hours
+TimePeriod:non_office_hours
+AuditConfig:AuditConfig
+MessageTemplate:Policy Violation Details
+Policy:SOD Template
+Policy:Entitlement SOD Template
+Policy:Effective Entitlement SOD Template
+Policy:Activity Template
+Policy:Account Template
+Policy:Risk Template
+Policy:Advanced Template
+RequestDefinition:Integration Request
+RequestDefinition:Service Request
+RequestDefinition:Email Request
+RequestDefinition:Identity Trigger Request
+RequestDefinition:Workflow Request
+RequestDefinition:Aggregate Request
+RequestDefinition:Aggregate Partition
+RequestDefinition:Group Aggregate Partition
+RequestDefinition:Identity Request Prune Scan Request
+RequestDefinition:WorkItem Maintenance Request
+RequestDefinition:Certification Maintenance Request
+RequestDefinition:Metadata Maintenance Request
+RequestDefinition:Manager Certification Generation Partition
+RequestDefinition:Identity Refresh Partition
+RequestDefinition:Role Propagation Partition
+RequestDefinition:Partitioned Alert Processing
+RequestDefinition:Role-Entitlement Associations Partition
+RequestDefinition:Task Execute
+RequestDefinition:Task Command
+RequestDefinition:Terminate Task
+RequestDefinition:Expire Sequential Task
+RequestDefinition:Rule Request
+RequestDefinition:Certification Builder
+RequestDefinition:Application Status Request
+RequestDefinition:System Maintenance Pruner Partition
+RequestDefinition:Native Identity Change Propagation Request
+Configuration:IdentitySelectorConfiguration
+Rule:No Correlator
+Rule:No One
+Rule:Clear CustomGlobal
+FullTextIndex:BundleManagedAttribute
+MonitoringStatistic:cpu
+MonitoringStatistic:quartzThreads
+MonitoringStatistic:requestProcessorThreads
+MonitoringStatistic:applicationResponseTime
+MonitoringStatistic:databaseResponseTime
+MonitoringStatistic:memoryUsage
+MonitoringStatistic:memoryUsagePercentage
+MonitoringStatistic:openFileCount
+ServiceDefinition:SMListener
+ServiceDefinition:ResourceEvent
+ServiceDefinition:Heartbeat
+ServiceDefinition:Monitoring
+ServiceDefinition:Task
+ServiceDefinition:Request
+ServiceDefinition:PluginSync
+ServiceDefinition:Reanimator
+DynamicScope:Everyone
+QuickLink:Access Reviews
+QuickLink:Mobile Access Reviews
+QuickLink:Metadata Validations
+QuickLink:Approvals
+QuickLink:Mobile Approvals
+QuickLink:Forms
+QuickLink:Signoffs
+QuickLink:Work Items
+QuickLink:Policy Violations
+Widget:Violations
+Widget:MyAccessReviews
+Widget:CertificationCampaigns
+Widget:TopFiveRisks
+Including File: WEB-INF/config/rules.xml
+RuleRegistry:Rule Registry
+Rule:IdentityNowSAML
+Including File: WEB-INF/config/emailtemplates.xml
+EmailTemplate:Certification
+EmailTemplate:Bulk Reassignment
+EmailTemplate:Delegation
+EmailTemplate:Delegation Revocation
+EmailTemplate:Delegation Finished
+EmailTemplate:Remediation Notification
+EmailTemplate:Remediation Work Item
+EmailTemplate:Certification Sign Off Approval
+EmailTemplate:Certification Reminder
+EmailTemplate:Work Item Reminder
+EmailTemplate:Work Item Escalation
+EmailTemplate:Work Item Comment
+EmailTemplate:Work Item Forward
+EmailTemplate:Mitigation Expiration
+EmailTemplate:Policy Violation
+EmailTemplate:Policy Violation Delegation
+EmailTemplate:Challenge Period Start
+EmailTemplate:Challenge Period End
+EmailTemplate:Challenge Creation Notification
+EmailTemplate:Account Group Challenge Creation Notification
+EmailTemplate:Certification Decision Challenged Notification
+EmailTemplate:Challenge Accepted
+EmailTemplate:Challenge Rejected
+EmailTemplate:Challenge Expiration
+EmailTemplate:Challenge Decision Expiration
+EmailTemplate:Open Certifications
+EmailTemplate:Task Result Signoff
+EmailTemplate:Default Report Template
+EmailTemplate:Provisioning Form Notification
+EmailTemplate:Account Selection Notification
+EmailTemplate:Work Item Assignment
+EmailTemplate:Work Item Assignment Removal
+EmailTemplate:Remediation Item Assignment
+EmailTemplate:Remediation Item Assignment Removal
+EmailTemplate:Access Request Reminder
+EmailTemplate:Task Status
+EmailTemplate:Report Completion
+EmailTemplate:Alert Notification
+EmailTemplate:End Date Expiration Reminder
+EmailTemplate:Entitlement Update Approval
+EmailTemplate:Metadata Campaign Bulk Reassignment
+EmailTemplate:Metadata Campaign Initial Notifications
+Including File: WEB-INF/config/adaptiveCardNotificationTemplates.xml
+AdaptiveCardNotificationTemplate:Work Item Assignment Adaptive Card
+AdaptiveCardNotificationTemplate:Work Item Assignment Removal Adaptive Card
+AdaptiveCardNotificationTemplate:Work Item Forward Adaptive Card
+AdaptiveCardNotificationTemplate:LCM Identity Update Approval Adaptive Card
+Including File: WEB-INF/config/workflowRules.xml
+Rule:Workflow Library
+Rule:Approval Library
+Rule:Build Manual Action Approvals
+Including File: WEB-INF/config/workflowSubs.xml
+Workflow:Do Provisioning Forms
+Workflow:Do Manual Actions
+Workflow:Provision with retries
+Workflow:Check Status of queued items
+Workflow:Manage Ticket
+Including File: WEB-INF/config/workflow.xml
+Workflow:Role Modeler - Impact Analysis
+EmailTemplate:Role Modeler - Impact Analysis Review
+Workflow:Role Modeler - Owner Approval
+EmailTemplate:Role Modeler - Approval
+Workflow:Identity Refresh
+Workflow:Identity Update
+Workflow:Scheduled Assignment
+Workflow:Scheduled Role Activation
+Workflow:Entitlement Update
+Workflow:Password Intercept
+Workflow:Alert - Disable Account
+Including File: WEB-INF/config/workflow-identityCorrelation.xml
+Workflow:Identity Correlation
+Form:LCM Identity Approval
+Including File: WEB-INF/config/lcmemailtemplates.xml
+EmailTemplate:LCM User Notification
+EmailTemplate:LCM Requester Notification
+EmailTemplate:LCM Manager Notification
+EmailTemplate:Batch Approval
+EmailTemplate:LCM Identity Update Approval
+EmailTemplate:LCM Registration User Notification
+EmailTemplate:LCM Registration Manager Notification
+EmailTemplate:LCM Registration Security Officer Notification
+EmailTemplate:LCM Registration Approval
+EmailTemplate:Pending Manual Changes
+EmailTemplate:LCM Password Change Notification
+EmailTemplate:Native Account Change Manager Notification
+Including File: WEB-INF/config/lcmrules.xml
+Rule:Check Password Policy
+Rule:LCM Build Owner Approvals
+Rule:LCM Build Identity Approvers
+Rule:LCM Validate Identity Name
+Rule:LCM Validate Password
+Rule:LCM Workflow Library
+Rule:LCM Build Identity ApprovalSet
+Rule:Objects in Requestor's Authorized Scopes
+Rule:Objects in Requestee's Assigned Scope
+Rule:Objects in Requestor's Authorized Scopes or Requestee's Assigned Scope
+Rule:Objects Owned by the Requestor
+Rule:All Objects
+Including File: WEB-INF/config/workflowConfigForms.xml
+Form:Identity Update Config Form
+Form:Provisioning Approval Step Form
+Form:Provisioning Notification Step Form
+Including File: WEB-INF/config/stepLibrary.xml
+Workflow:Generic Step Library
+Workflow:IdentityProvisioningStepLibrary
+Including File: WEB-INF/config/workflowRegistry.xml
+WorkflowRegistry:Workflow Registry
+Including File: WEB-INF/config/tasks.xml
+Including File: WEB-INF/config/tasksCommon.xml
+TaskDefinition:Account Aggregation
+TaskDefinition:Identity Refresh
+TaskDefinition:Sequential Task Launcher
+TaskDefinition:System Maintenance
+TaskDefinition:Identity Request Maintenance
+TaskDefinition:Encrypted Data Synchronization Task
+TaskDefinition:IQService Public Key Exchange Task
+TaskDefinition:Effective Access Indexing
+TaskDefinition:Alert Aggregation
+TaskDefinition:Alert Processor
+TaskDefinition:Native Identity Change Propagation
+TaskDefinition:Activity Aggregation
+TaskDefinition:Propagate Role Changes
+TaskDefinition:Policy Scan
+TaskDefinition:Cancel Certification Group
+TaskDefinition:Activate Certification Group
+TaskDefinition:Apply Certification Definition Changes
+TaskDefinition:Certification Manager
+TaskDefinition:Target Aggregation
+TaskDefinition:Account Group Aggregation
+TaskDefinition:Missing Managed Entitlements Scan
+TaskDefinition:ITIM Application Creator
+TaskDefinition:Role Index Refresh
+TaskDefinition:Entitlement Role Generator
+TaskDefinition:Role-Entitlement Associations
+TaskDefinition:Hidden Missing Managed Entitlements Scan
+TaskDefinition:Impact Analysis
+TaskDefinition:Policy Impact Analysis
+TaskDefinition:Workflow Launcher
+TaskDefinition:Business Role Mining
+TaskDefinition:IT Role Mining
+TaskDefinition:New IT Role Mining
+TaskDefinition:Data Export
+TaskDefinition:OIM Application Creator
+TaskDefinition:Complete Orphan Identity Requests
+TaskDefinition:Identity IQ Cloud Gateway Synchronization Task
+TaskDefinition:Run Rule
+TaskDefinition:CEF Data Export
+TaskDefinition:ArcSight Data Export
+TaskDefinition:Application Builder
+TaskDefinition:System Maintenance Object Pruner
+TaskDefinition:Reset Orphaned WorkItem Events
+TaskDefinition:New Certification Generator
+TaskDefinition:Reset Failed NativeIdentityChange Events
+Including File: WEB-INF/config/tasksRunnable.xml
+Including File: WEB-INF/config/tasksCommonRunnable.xml
+TaskDefinition:Refresh Identity Cube
+TaskDefinition:Refresh Identity Cube Concurrent
+TaskDefinition:Refresh Logical Accounts
+TaskDefinition:Prune Identity Cubes
+TaskDefinition:Perform Maintenance
+TaskDefinition:Refresh Application Scores
+TaskDefinition:Refresh Role Scorecard
+TaskDefinition:Remove Orphan Role Requests
+TaskDefinition:Perform Identity Request Maintenance
+TaskDefinition:Upgrade Managed Attributes
+TaskDefinition:Full Text Index Refresh
+TaskDefinition:Effective Access Index Refresh
+TaskDefinition:Refresh Entitlement Correlation
+TaskDefinition:Refresh Risk Scores
+TaskDefinition:Refresh Role Indexes
+TaskDefinition:Refresh Role-Entitlement Associations
+TaskDefinition:Refresh Groups
+TaskDefinition:Check Active Policies
+TaskDefinition:Check Expired Work Items
+TaskDefinition:Check Expired Mitigations
+TaskDefinition:Check Sunset Requests
+TaskDefinition:Role Mining
+TaskDefinition:Synchronize Roles
+TaskDefinition:Role Overlap Analysis
+Including File: WEB-INF/config/taskSchedules.xml
+TaskSchedule:Check expired mitigations daily
+TaskSchedule:Check expired work items daily
+TaskSchedule:Perform maintenance
+TaskSchedule:Perform Identity Request Maintenance
+TaskSchedule:Check sunset requests for notifications daily
+Including File: WEB-INF/config/reportTasks.xml
+Including File: WEB-INF/config/reportTasksCommon.xml
+TaskDefinition:Search Report
+TaskDefinition:Uncorrelated Accounts Report
+TaskDefinition:Risky Accounts Report
+TaskDefinition:Users by Application Report
+TaskDefinition:Application Account Summary Report
+TaskDefinition:Configured Applications Details Report
+TaskDefinition:Delimited File Application Status Report
+TaskDefinition:Application Risk Live Report
+TaskDefinition:User Details Report
+TaskDefinition:Identity Roles Report
+TaskDefinition:Application Account by Attribute Report
+TaskDefinition:Identity Risk Live Report
+TaskDefinition:Identity Forwarding Report
+Including File: WEB-INF/config/archiveReports.xml
+TaskDefinition:Configured Applications Archive Report
+TaskDefinition:Role Archive Report
+TaskDefinition:User Activity Report
+TaskDefinition:Access Review Signoff Live Report
+TaskDefinition:Role Details Report
+TaskDefinition:Roles by Application Report
+TaskDefinition:Roles by Entitlement Report
+TaskDefinition:Role Profiles Composition Report
+TaskDefinition:Role Members Report
+TaskDefinition:Work Item Archive Report
+TaskDefinition:Mitigation Report
+TaskDefinition:Policy Violation Report
+TaskDefinition:Access Review Decision Report
+TaskDefinition:Application Owner Access Review Live Report
+TaskDefinition:Manager Access Review Live Report
+TaskDefinition:Advanced Access Review Live Report
+TaskDefinition:Revocation Live Report
+TaskDefinition:Certification Activity by Application Live Report
+TaskDefinition:Role Membership Access Review Live Report
+TaskDefinition:Role Composition Access Review Live Report
+TaskDefinition:Account Group Membership Access Review Live Report
+TaskDefinition:Account Group Permissions Access Review Live Report
+TaskDefinition:Account Group Members Report
+TaskDefinition:Account Group Membership Totals Report
+TaskDefinition:User Account Attributes Report
+TaskDefinition:Privileged Access Report
+TaskDefinition:Role Change History Report
+TaskDefinition:User Security Question Status Report
+TaskDefinition:Identity Status Summary Report
+TaskDefinition:Identity History Export
+TaskDefinition:Entitlement Owner Access Review Live Report
+TaskDefinition:Targeted Access Review Live Report
+TaskDefinition:Identity Entitlements Detail Report
+TaskDefinition:Identity Effective Access Live Report
+TaskDefinition:Account Attributes Live Report
+TaskDefinition:Application Status Report
+TaskDefinition:Environment Information Report
+TaskDefinition:Provisioning Transaction Object Report
+TaskDefinition:Detailed Provisioning Transaction Object Report
+TaskDefinition:Capability to Identities Report
+TaskDefinition:Identity to Capabilities Report
+TaskDefinition:Connectivity Information Report
+TaskDefinition:Metadata Reviews Sign-off Live Report
+TaskDefinition:Entitlement Metadata Reviews Live Report
+TaskDefinition:Role Metadata Reviews Live Report
+Including File: WEB-INF/config/reportDefinitions.xml
+Including File: WEB-INF/config/jrxml/SearchReport.jrxml
+JasperTemplate:SearchReport
+Including File: WEB-INF/config/jrxml/AccountGridReport.jrxml
+JasperTemplate:AccountGridReport
+Including File: WEB-INF/config/jrxml/AccountGroupGridReport.jrxml
+JasperTemplate:AccountGroupGridReport
+Including File: WEB-INF/config/jrxml/AccountGroupMembersGridReport.jrxml
+JasperTemplate:AccountGroupMembersGridReport
+Including File: WEB-INF/config/jrxml/AccountGroupMembershipCertificationReport.jrxml
+JasperTemplate:AccountGroupMembershipCertificationReport
+Including File: WEB-INF/config/jrxml/AccountGroupPermissionsCertificationReport.jrxml
+JasperTemplate:AccountGroupPermissionsCertificationReport
+Including File: WEB-INF/config/jrxml/ApplicationAccountAttributesGridReport.jrxml
+JasperTemplate:ApplicationAccountAttributesGridReport
+Including File: WEB-INF/config/jrxml/ApplicationAccountsMainReport.jrxml
+JasperTemplate:ApplicationAccountsMainReport
+Including File: WEB-INF/config/jrxml/ApplicationAccountsSummaryReport.jrxml
+JasperTemplate:ApplicationAccountsSummaryReport
+Including File: WEB-INF/config/jrxml/ApplicationActivityGridReport.jrxml
+JasperTemplate:ApplicationActivityGridReport
+Including File: WEB-INF/config/jrxml/ApplicationActivityMainReport.jrxml
+JasperTemplate:ApplicationActivityMainReport
+Including File: WEB-INF/config/jrxml/ApplicationActivityDetailsReport.jrxml
+JasperTemplate:ApplicationActivityDetailsReport
+Including File: WEB-INF/config/jrxml/ApplicationCentricCertificationReport.jrxml
+JasperTemplate:ApplicationCentricCertificationReport
+Including File: WEB-INF/config/jrxml/ApplicationDelimitedFileGridReport.jrxml
+JasperTemplate:ApplicationDelimitedFileGridReport
+Including File: WEB-INF/config/jrxml/ApplicationGridReport.jrxml
+JasperTemplate:ApplicationGridReport
+Including File: WEB-INF/config/jrxml/ApplicationMainReport.jrxml
+JasperTemplate:ApplicationMainReport
+Including File: WEB-INF/config/jrxml/ApplicationRiskGridReport.jrxml
+JasperTemplate:ApplicationRiskGridReport
+Including File: WEB-INF/config/jrxml/ApplicationSecondaryOwnerReport.jrxml
+JasperTemplate:ApplicationSecondaryOwnerReport
+Including File: WEB-INF/config/jrxml/ApplicationSecondaryOwnerGridReport.jrxml
+JasperTemplate:ApplicationSecondaryOwnerGridReport
+Including File: WEB-INF/config/jrxml/ApplicationSchemaReport.jrxml
+JasperTemplate:ApplicationSchemaReport
+Including File: WEB-INF/config/jrxml/ApplicationUserMainReport.jrxml
+JasperTemplate:ApplicationUserMainReport
+Including File: WEB-INF/config/jrxml/ApplicationUserMainReport.jrxml
+JasperTemplate:ApplicationUserMainReport
+Including File: WEB-INF/config/jrxml/ApplicationUserReport.jrxml
+JasperTemplate:ApplicationUserReport
+Including File: WEB-INF/config/jrxml/ARMRequestStatusGridReport.jrxml
+JasperTemplate:ARMRequestStatusGridReport
+Including File: WEB-INF/config/jrxml/BusinessRoleCompositionGridReport.jrxml
+JasperTemplate:BusinessRoleCompositionGridReport
+Including File: WEB-INF/config/jrxml/BusinessRoleCompositionProcessGridReport.jrxml
+JasperTemplate:BusinessRoleCompositionProcessGridReport
+Including File: WEB-INF/config/jrxml/BusinessRoleCompositionCertificationReport.jrxml
+JasperTemplate:BusinessRoleCompositionCertificationReport
+Including File: WEB-INF/config/jrxml/BusinessRoleMembershipCertificationReport.jrxml
+JasperTemplate:BusinessRoleMembershipCertificationReport
+Including File: WEB-INF/config/jrxml/BusinessRoleMembershipGridReport.jrxml
+JasperTemplate:BusinessRoleMembershipGridReport
+Including File: WEB-INF/config/jrxml/BusinessRoleMembershipIdentityGridReport.jrxml
+JasperTemplate:BusinessRoleMembershipIdentityGridReport
+Including File: WEB-INF/config/jrxml/BusinessRoleGridReport.jrxml
+JasperTemplate:BusinessRoleGridReport
+Including File: WEB-INF/config/jrxml/BusinessRoleMainReport.jrxml
+JasperTemplate:BusinessRoleMainReport
+Including File: WEB-INF/config/jrxml/BusinessRoleGridProfileReport.jrxml
+JasperTemplate:BusinessRoleGridProfileReport
+Including File: WEB-INF/config/jrxml/BusinessRoleProfileReport.jrxml
+JasperTemplate:BusinessRoleProfileReport
+Including File: WEB-INF/config/jrxml/CertificationReport.jrxml
+JasperTemplate:CertificationReport
+Including File: WEB-INF/config/jrxml/CertificationDetailReport.jrxml
+JasperTemplate:CertificationDetailReport
+Including File: WEB-INF/config/jrxml/CertificationDetailViolationsSubReport.jrxml
+JasperTemplate:CertificationDetailViolationsSubReport
+Including File: WEB-INF/config/jrxml/CertificationDetailEntitlementsSubReport.jrxml
+JasperTemplate:CertificationDetailEntitlementsSubReport
+Including File: WEB-INF/config/jrxml/CertificationDetailBusinessRolesSubReport.jrxml
+JasperTemplate:CertificationDetailBusinessRolesSubReport
+Including File: WEB-INF/config/jrxml/CertificationTypeReport.jrxml
+JasperTemplate:CertificationTypeReport
+Including File: WEB-INF/config/jrxml/DataOwnerCertificationReport.jrxml
+JasperTemplate:DataOwnerCertificationReport
+Including File: WEB-INF/config/jrxml/EntitlementGridReport.jrxml
+JasperTemplate:EntitlementGridReport
+Including File: WEB-INF/config/jrxml/GenericGridReport.jrxml
+JasperTemplate:GenericGridReport
+Including File: WEB-INF/config/jrxml/GenericListSubReport.jrxml
+JasperTemplate:GenericListSubReport
+Including File: WEB-INF/config/jrxml/GridReport.jrxml
+JasperTemplate:GridReport
+Including File: WEB-INF/config/jrxml/GridReportHeaderRow.jrxml
+JasperTemplate:GridReportHeaderRow
+Including File: WEB-INF/config/jrxml/GridReportHeaderRowPortrait.jrxml
+JasperTemplate:GridReportHeaderRowPortrait
+Including File: WEB-INF/config/jrxml/GridReportSummary.jrxml
+JasperTemplate:GridReportSummary
+Including File: WEB-INF/config/jrxml/IdentityApplicationRiskDetailReport.jrxml
+JasperTemplate:IdentityApplicationRiskDetailReport
+Including File: WEB-INF/config/jrxml/IdentityApplicationRiskDetailSubReport.jrxml
+JasperTemplate:IdentityApplicationRiskDetailSubReport
+Including File: WEB-INF/config/jrxml/IdentityApplicationRiskGridReport.jrxml
+JasperTemplate:IdentityApplicationRiskGridReport
+Including File: WEB-INF/config/jrxml/IdentityApplicationRiskGridSubReport.jrxml
+JasperTemplate:IdentityApplicationRiskGridSubReport
+Including File: WEB-INF/config/jrxml/IdentityRiskGridReport.jrxml
+JasperTemplate:IdentityRiskGridReport
+Including File: WEB-INF/config/jrxml/IdentityRoleGridReport.jrxml
+JasperTemplate:IdentityRoleGridReport
+Including File: WEB-INF/config/jrxml/IdentityRoleGridSubReport.jrxml
+JasperTemplate:IdentityRoleGridSubReport
+Including File: WEB-INF/config/jrxml/MitigationGridReport.jrxml
+JasperTemplate:MitigationGridReport
+Including File: WEB-INF/config/jrxml/MitigationGridItemReport.jrxml
+JasperTemplate:MitigationGridItemReport
+Including File: WEB-INF/config/jrxml/MitigationMainReport.jrxml
+JasperTemplate:MitigationMainReport
+Including File: WEB-INF/config/jrxml/MitigationPolicyViolationReport.jrxml
+JasperTemplate:MitigationPolicyViolationReport
+Including File: WEB-INF/config/jrxml/MitigationBusinessRoleReport.jrxml
+JasperTemplate:MitigationBusinessRoleReport
+Including File: WEB-INF/config/jrxml/MitigationEntitlementsReport.jrxml
+JasperTemplate:MitigationEntitlementsReport
+Including File: WEB-INF/config/jrxml/MitigationEntitlementsAttributeReport.jrxml
+JasperTemplate:MitigationEntitlementsAttributeReport
+Including File: WEB-INF/config/jrxml/PendingWorkItemsGridReport.jrxml
+JasperTemplate:PendingWorkItemsGridReport
+Including File: WEB-INF/config/jrxml/PendingWorkItemsReport.jrxml
+JasperTemplate:PendingWorkItemsReport
+Including File: WEB-INF/config/jrxml/PrivilegedUserGridReport.jrxml
+JasperTemplate:PrivilegedUserGridReport
+Including File: WEB-INF/config/jrxml/ProfileConstraintReport.jrxml
+JasperTemplate:ProfileConstraintReport
+Including File: WEB-INF/config/jrxml/ProfilePermissionsReport.jrxml
+JasperTemplate:ProfilePermissionsReport
+Including File: WEB-INF/config/jrxml/RemediationProgressMainReport.jrxml
+JasperTemplate:RemediationProgressMainReport
+Including File: WEB-INF/config/jrxml/RemediationProgressMainCommentsReport.jrxml
+JasperTemplate:RemediationProgressMainCommentsReport
+Including File: WEB-INF/config/jrxml/RemediationProgressGridReport.jrxml
+JasperTemplate:RemediationProgressGridReport
+Including File: WEB-INF/config/jrxml/RoleChangeMgmtGridReport.jrxml
+JasperTemplate:RoleChangeMgmtGridReport
+Including File: WEB-INF/config/jrxml/TaskResultReport.jrxml
+JasperTemplate:TaskResultReport
+Including File: WEB-INF/config/jrxml/Template.jrxml
+JasperTemplate:Template
+Including File: WEB-INF/config/jrxml/UncorrelatedIdentitiesDetailReport.jrxml
+JasperTemplate:UncorrelatedIdentitiesDetailReport
+Including File: WEB-INF/config/jrxml/UncorrelatedIdentitiesGridReport.jrxml
+JasperTemplate:UncorrelatedIdentitiesGridReport
+Including File: WEB-INF/config/jrxml/UncorrelatedIdentitiesApplicationReport.jrxml
+JasperTemplate:UncorrelatedIdentitiesApplicationReport
+Including File: WEB-INF/config/jrxml/UncorrelatedIdentitiesSummaryReport.jrxml
+JasperTemplate:UncorrelatedIdentitiesSummaryReport
+Including File: WEB-INF/config/jrxml/UncorrelatedIdentitiesRiskSummaryReport.jrxml
+JasperTemplate:UncorrelatedIdentitiesRiskSummaryReport
+Including File: WEB-INF/config/jrxml/UserAttributeReport.jrxml
+JasperTemplate:UserAttributeReport
+Including File: WEB-INF/config/jrxml/UserExtraEntitlementReport.jrxml
+JasperTemplate:UserExtraEntitlementReport
+Including File: WEB-INF/config/jrxml/UserEntitlementAttributeReport.jrxml
+JasperTemplate:UserEntitlementAttributeReport
+Including File: WEB-INF/config/jrxml/UserExtraPermissionsReport.jrxml
+JasperTemplate:UserExtraPermissionsReport
+Including File: WEB-INF/config/jrxml/UserForwardingGridReport.jrxml
+JasperTemplate:UserForwardingGridReport
+Including File: WEB-INF/config/jrxml/UserGridBusinessRoleReport.jrxml
+JasperTemplate:UserGridBusinessRoleReport
+Including File: WEB-INF/config/jrxml/UserGridLinksReport.jrxml
+JasperTemplate:UserGridLinksReport
+Including File: WEB-INF/config/jrxml/UserGridReport.jrxml
+JasperTemplate:UserGridReport
+Including File: WEB-INF/config/jrxml/UserBusinessRoleReport.jrxml
+JasperTemplate:UserBusinessRoleReport
+Including File: WEB-INF/config/jrxml/UserLinksReport.jrxml
+JasperTemplate:UserLinksReport
+Including File: WEB-INF/config/jrxml/UserMainReport.jrxml
+JasperTemplate:UserMainReport
+Including File: WEB-INF/config/jrxml/ViolationGridReport.jrxml
+JasperTemplate:ViolationGridReport
+Including File: WEB-INF/config/jrxml/ViolationMainReport.jrxml
+JasperTemplate:ViolationMainReport
+Including File: WEB-INF/config/jrxml/AggregationResults.jrxml
+JasperTemplate:AggregationResults
+Including File: WEB-INF/config/jrxml/MissingManagedEntitlements.jrxml
+JasperTemplate:MissingEntitlementsReport
+Including File: WEB-INF/config/jrxml/CertificationSignoffReport.jrxml
+JasperTemplate:CertificationSignoffReport
+Including File: WEB-INF/config/jrxml/ChallengeQuestionStatusReport.jrxml
+JasperTemplate:ChallengeQuestionStatusReport
+Including File: WEB-INF/config/jrxml/IdentityHistoryExport.jrxml
+JasperTemplate:IdentityHistoryExport
+Including File: WEB-INF/config/jrxml/IdentityStatusSummaryReport.jrxml
+JasperTemplate:IdentityStatusSummaryReport
+Including File: WEB-INF/config/jrxml/IdentityEffectiveAccessReport.jrxml
+JasperTemplate:IdentityEffectiveAccessReport
+Including File: WEB-INF/config/activityRuleLibraries.xml
+Rule:WindowsActivityRuleLibrary
+Including File: WEB-INF/config/passwordDictionary.xml
+Merging Dictionary:PasswordDictionary
+Dictionary:PasswordDictionary
+Including File: WEB-INF/config/form.xml
+Form:Identity Refresh
+Form:Identity Update
+Including File: WEB-INF/config/reportForms.xml
+Form:Report Form Skeleton
+Form:Privileged Access Report Form
+Form:User Activity Report Form
+Form:Role Members Report Form
+Form:Work Item Archive Report Form
+Form:Mitigation Report Form
+Form:Policy Violation Report Form
+Form:Application Owner Access Review Report Form
+Form:Manager Access Review Report Form
+Form:Advanced Access Review Report Form
+Form:Revocation Report Form
+Form:Certification Activity by Application Form
+Form:Role Membership Access Review Report Form
+Form:Role Composition Access Review Report Form
+Form:Account Group Membership Access Review Report Form
+Form:Account Group Permissions Access Review Report Form
+Form:Application Account Attributes Report Form
+Form:Role Change Management Report Form
+Form:User Security Question Status Report Form
+Form:Entitlement Owner Access Review Report Form
+Form:Focused Access Review Report Form
+Form:Identity Entitlements Report Search Fields
+Form:Identity Effective Access Options Form
+Form:Account Attributes Live Options Form
+Form:Uncorrelated Accounts Report Form
+Form:Applications Detail Report Form
+Form:Delimited File Report Form
+Form:Base Identity Report Form
+Form:Application Account by Attribute Report Form
+Form:Identity Risk Report Form
+Form:Identity Forwarding Report Options Form
+Form:Certification Signoff Report Form
+Form:Role Profiles Details Report Custom Fields
+Form:Roles by Application Report Custom Fields
+Form:Roles by Entitlement Report Custom Fields
+Form:Role Profiles Composition Report Form
+Form:Capability to Identities Report Form
+Form:Identity to Capabilities Report Form
+Form:Provisioning Transaction Report Form
+Form:Connectivity Information Report Form
+Form:Metadata Reviews Sign-off Report Form
+Form:Entitlement Metadata Reviews Live Report Form
+Form:Role Metadata Reviews Live Report Form
+Including File: WEB-INF/config/reportRules.xml
+Rule:System Configured Locale Rule
+Rule:Report Completion Notification
+Rule:Identity Report Form Customizer
+Rule:Identity Entitlement Identity Report Form Customizer
+Rule:Account Report Form Customizer
+Rule:Privileged Access Report Customizer
+Rule:Privileged Access Report Validation Rule
+Rule:Report Scorecard Value Renderer
+Rule:Certification Report Customizer
+Including File: WEB-INF/config/webResources.xml
+Configuration:WebResource
+Including File: WEB-INF/config/sendEmailPostActionRule.xml
+Rule:Task Completion Email Rule
+Including File: WEB-INF/config/cefActivityTransformRule.xml
+Rule:CEFTransformRule
+Including File: WEB-INF/config/cefActivityCorrelationRule.xml
+Rule:CEFActivityCorrelation
+Including File: WEB-INF/config/applicationBuilderRule.xml
+Rule:Application Builder
+Including File: WEB-INF/config/accesshistory/accesshistory.xml
+Including File: WEB-INF/config/dataextract/dataextract.xml
+Merging Configuration:DataExtractConfiguration
+Configuration:DataExtractConfiguration
+Merging Configuration:PublishersConfiguration
+Configuration:PublishersConfiguration
+TaskDefinition:Data Extract
+RequestDefinition:Data Extract Partition
+RequestDefinition:Data Extract Partition Creator
+RequestDefinition:Intercepted Delete Processor
+Merging UIConfig:UIConfig
+Including File: WEB-INF/config/accesshistory/yaml-accesshistory.xml
+YAMLConfig:AccessHistoryExtractConfig
+YAMLConfig:AccessHistoryTransformConfig
+YAMLConfig:identityEventSearchConfig
+YAMLConfig:workgroupEventSearchConfig
+YAMLConfig:roleEventSearchConfig
+YAMLConfig:managedAttributeEventSearchConfig
+YAMLConfig:identityEntitlementEventSearchConfig
+Including File: WEB-INF/config/accesshistory/tasks-accesshistory.xml
+TaskDefinition:Access History
+TaskDefinition:Dispatch Access History
+Configuration:AccessHistoryConfiguration
+Merging UIConfig:UIConfig
+TaskSchedule:Dispatch Access History daily
+Including File: WEB-INF/config/accesshistory/enable-accesshistory.xml
+Merging Configuration:SystemConfiguration
+Including File: WEB-INF/config/metadatavalidation.xml
+RequestDefinition:MetadataValidationSet Builder
+Merging UIConfig:UIConfig
+TaskDefinition:MetadataValidation Manager
+TaskDefinition:MetadataValidation Set Finisher
+TaskDefinition:Activate Metadata Validation Campaign
+Configuration:ValidateMetadata
+ServiceDefinition:BundleProfileRelation
+> > import init-lcm.xml
+Merging UIConfig:UIConfig
+Merging Configuration:SystemConfiguration
+AuthenticationQuestion:sailpoint.object.AuthenticationQuestion@1fdd0d0[id=<null>,name=<null>]
+AuthenticationQuestion:sailpoint.object.AuthenticationQuestion@5ec03255[id=<null>,name=<null>]
+AuthenticationQuestion:sailpoint.object.AuthenticationQuestion@4619bf44[id=<null>,name=<null>]
+AuthenticationQuestion:sailpoint.object.AuthenticationQuestion@14550994[id=<null>,name=<null>]
+AuthenticationQuestion:sailpoint.object.AuthenticationQuestion@1e6e16e2[id=<null>,name=<null>]
+AuthenticationQuestion:sailpoint.object.AuthenticationQuestion@61aa36eb[id=<null>,name=<null>]
+AuthenticationQuestion:sailpoint.object.AuthenticationQuestion@611c8e45[id=<null>,name=<null>]
+IdentityTrigger:Joiner
+IdentityTrigger:Leaver
+IdentityTrigger:Reinstate
+IdentityTrigger:Manager transfer
+Merging AuditConfig:AuditConfig
+Merging Configuration:IdentitySelectorConfiguration
+Identity:SelfRegistrationWorkGroup
+ServiceDefinition:FullText
+DynamicScope:Self Service
+DynamicScope:Manager
+DynamicScope:Help Desk
+QuickLink:Request Access
+QuickLink:Manage Accounts
+QuickLink:Manage Passwords
+QuickLink:Track Requests
+QuickLink:Create Identity
+QuickLink:Edit Identity
+QuickLink:Mobile Violation Reviews
+QuickLink:View Identity
+Widget:Approvals
+Widget:Forms
+Widget:DirectReports
+Including File: WEB-INF/config/lcmrules.xml
+Rule:Check Password Policy
+Rule:LCM Build Owner Approvals
+Rule:LCM Build Identity Approvers
+Rule:LCM Validate Identity Name
+Rule:LCM Validate Password
+Rule:LCM Workflow Library
+Rule:LCM Build Identity ApprovalSet
+Rule:Objects in Requestor's Authorized Scopes
+Rule:Objects in Requestee's Assigned Scope
+Rule:Objects in Requestor's Authorized Scopes or Requestee's Assigned Scope
+Rule:Objects Owned by the Requestor
+Rule:All Objects
+Including File: WEB-INF/config/lcmemailtemplates.xml
+EmailTemplate:LCM User Notification
+EmailTemplate:LCM Requester Notification
+EmailTemplate:LCM Manager Notification
+EmailTemplate:Batch Approval
+EmailTemplate:LCM Identity Update Approval
+EmailTemplate:LCM Registration User Notification
+EmailTemplate:LCM Registration Manager Notification
+EmailTemplate:LCM Registration Security Officer Notification
+EmailTemplate:LCM Registration Approval
+EmailTemplate:Pending Manual Changes
+EmailTemplate:LCM Password Change Notification
+EmailTemplate:Native Account Change Manager Notification
+Including File: WEB-INF/config/identityRequestWorkflowSubs.xml
+Workflow:Identity Request Initialize
+Workflow:Identity Request Approve
+Workflow:Identity Request Notify
+Workflow:Identity Request Provision
+Workflow:Identity Request Finalize
+Workflow:Identity Request Approve Identity Changes
+Workflow:Identity Request Violation Review
+Including File: WEB-INF/config/lcmworkflows.xml
+Workflow:LCM Provisioning
+Workflow:LCM Create and Update
+Workflow:LCM Registration
+Workflow:LCM Manage Passwords
+Form:LCM Identity Approval
+Workflow:Lifecycle Event - Joiner
+Workflow:Lifecycle Event - Leaver
+Workflow:Lifecycle Event - Reinstate
+Workflow:Lifecycle Event - Manager Transfer
+Workflow:Lifecycle Event - Email manager for all native changes
+Workflow:Lifecycle Event - Manager Approval for all native changes
+Workflow:Provisioning Approval Subprocess
+Workflow:Approve and Provision Subprocess
+Workflow:Attribute Sync
+Including File: WEB-INF/config/lcmworkflowConfigForms.xml
+Form:Provisioning Workflow Config Form
+Form:LCM Manage Passwords Config Form
+Form:Attribute Sync Workflow Config Form
+Including File: WEB-INF/config/lcmReportForms.xml
+Form:Access Request Status Form
+Form:Lifecycle Events Status Form
+Form:Edit Identity Requests Status Custom Fields
+Form:Account Request Status Custom Fields
+Form:Identity Request Report Form
+Form:Password Management Requests Fields
+Form:Registration Request Report Form
+Including File: WEB-INF/config/lcmReportTasks.xml
+TaskDefinition:Access Request Status Report
+TaskDefinition:Lifecycle Events Status Report
+TaskDefinition:Identity Requests Status Report
+TaskDefinition:Account Requests Status Report
+TaskDefinition:Password Management Requests Report
+TaskDefinition:Registration Requests Status Report
+Including File: WEB-INF/config/batchworkflows.xml
+Workflow:Batch Request Wrapper
+TaskDefinition:Batch Request Processing Task
+SPRight:FullAccessBatchRequest
+Capability:BatchRequestAdministrator
+Including File: WEB-INF/config/lcmForms.xml
+Form:Self-service Registration Form
+Including File: WEB-INF/config/webResources-lcm.xml
+Merging Configuration:WebResource
+Including File: WEB-INF/config/rapidsetup.xml
+Including File: WEB-INF/config/rapidsetup/authorization-rapidsetup.xml
+SPRight:ViewRapidSetup
+SPRight:FullAccessRapidSetup
+SPRight:ViewRapidSetupConfiguration
+SPRight:FullAccessRapidSetupConfiguration
+SPRight:ManageRapidSetupBirthrightRoles
+SPRight:FullAccessTerminateIdentity
+Capability:RapidSetupConfigurationReadOnly
+Capability:RapidSetupConfigurationAdministrator
+Capability:RapidSetupReadOnly
+Capability:RapidSetupAdministrator
+Capability:RapidSetupIdentityOperationsAdministrator
+Capability:RapidSetupBirthrightRoleAdministrator
+Merging Capability:RoleAdministrator
+Merging Configuration:SystemConfiguration
+Merging UIConfig:UIConfig
+Including File: WEB-INF/config/rapidsetup/Configuration-RapidSetupConfiguration.xml
+Configuration:RapidSetupConfiguration
+Including File: WEB-INF/config/rapidsetup/CertificationTemplate-RapidSetup-Mover.xml
+CertificationDefinition:CertificationTemplate-RapidSetup-Mover
+Including File: WEB-INF/config/rapidsetup/RoleType-RapidSetup-Birthright.xml
+Merging ObjectConfig:Bundle
+Including File: WEB-INF/config/rapidsetup/rsworkgroups.xml
+Identity:RapidSetup No Manager
+Identity:RapidSetup Error Notification
+Including File: WEB-INF/config/rapidsetup/rsworkflows.xml
+Workflow:RapidSetup - Joiner
+Workflow:RapidSetup - Leaver
+Workflow:RapidSetup - Mover
+Including File: WEB-INF/config/rapidsetup/rsidentitytriggers.xml
+IdentityTrigger:RapidSetup Joiner
+IdentityTrigger:RapidSetup Leaver
+IdentityTrigger:RapidSetup Mover
+Including File: WEB-INF/config/rapidsetup/rsemailtemplates.xml
+EmailTemplate:RapidSetup-Email-GlobalFooter
+EmailTemplate:RapidSetup-Email-GlobalHeader
+EmailTemplate:RapidSetup-Email-GlobalStyleSheet
+EmailTemplate:Leaver Ownership Reassignment Notification
+EmailTemplate:Terminate Ownership Reassignment Notification
+EmailTemplate:Leaver Completed Notification
+EmailTemplate:Terminate Completed Notification
+EmailTemplate:Joiner Completed Notification
+EmailTemplate:Joiner Temporary Password Notification
+> quit
+[slunam@PVL-Q2IGASINF01 ~]$ sudo systemctl enable --now tomcat
+Created symlink /etc/systemd/system/multi-user.target.wants/tomcat.service → /etc/systemd/system/tomcat.service.
+[slunam@PVL-Q2IGASINF01 ~]$ sudo systemctl status tomcat --no-pager | head -5
+● tomcat.service - Apache Tomcat 10.1 (IdentityIQ 9.0)
+     Loaded: loaded (/etc/systemd/system/tomcat.service; enabled; preset: disabled)
+     Active: active (running) since Tue 2026-12-29 11:32:13 CST; 5s ago
+    Process: 690492 ExecStart=/opt/sailpoint/tomcat/bin/startup.sh (code=exited, status=0/SUCCESS)
+   Main PID: 690499 (java)
+[slunam@PVL-Q2IGASINF01 ~]$ sudo tail -f /IGAS_logs/tomcat/catalina.out
+29-Dec-2026 11:32:13.645 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED
+29-Dec-2026 11:32:13.645 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=/opt/sailpoint/tomcat
+29-Dec-2026 11:32:13.645 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/opt/sailpoint/tomcat
+29-Dec-2026 11:32:13.645 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=/opt/sailpoint/tomcat/temp
+29-Dec-2026 11:32:13.646 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib]
+29-Dec-2026 11:32:13.817 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+29-Dec-2026 11:32:13.832 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [339] milliseconds
+29-Dec-2026 11:32:13.856 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+29-Dec-2026 11:32:13.857 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.63]
+29-Dec-2026 11:32:13.863 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [/opt/sailpoint/tomcat/webapps/identityiq]
+29-Dec-2026 11:32:33.448 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [/opt/sailpoint/tomcat/webapps/identityiq] has finished in [19,584] ms
+29-Dec-2026 11:32:33.450 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+29-Dec-2026 11:32:33.470 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [19637] milliseconds
+^C
+[slunam@PVL-Q2IGASINF01 ~]$ curl -I http://localhost:8080/identityiq
+HTTP/1.1 302
+Location: /identityiq/
+Date: Tue, 29 Dec 2026 17:34:45 GMT
+
+[slunam@PVL-Q2IGASINF01 ~]$
