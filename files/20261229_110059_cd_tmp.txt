@@ -1,0 +1,9 @@
+cd /tmp
+cp create_identityiq_tables-9.0.postgresql iiq90.sql
+read -rs -p "Password usuarios IIQ: " P; echo
+sed -i -E "s/(ENCRYPTED PASSWORD ')(identityiq|identityiqah|identityiqPlugin)(')/\1${P}\3/" iiq90.sql
+unset P
+grep -cE "PASSWORD '(identityiq|identityiqah|identityiqPlugin)'" iiq90.sql
+grep -c "ENCRYPTED PASSWORD" iiq90.sql
+sudo chown postgres:postgres iiq90.sql
+sudo chmod 600 iiq90.sql
