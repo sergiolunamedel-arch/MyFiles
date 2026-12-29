@@ -1,0 +1,48 @@
+Todo quedó bien:
+
+init.xml e init-lcm.xml terminaron sin ningún Exception. Ya existen los QuickLinks de LCM (Manage Accounts, Manage Passwords) y el spadmin.
+Tomcat 10.1.63 arrancó en los dos nodos en unos 20 segundos, y curl regresa 302 en ambos.
+
+1. Respaldo de la base recién inicializada (PGS00)
+
+Es el punto limpio al que podemos regresar si algo sale mal configurando:
+
+bash
+cd /tmp
+F=$(date +%F)
+sudo -u postgres pg_dump -p 54775 -Fc -f /backups/identityiq_postinit_$F.dump identityiq
+sudo -u postgres pg_dump -p 54775 -Fc -f /backups/identityiqah_postinit_$F.dump identityiqah
+sudo -u postgres pg_dump -p 54775 -Fc -f /backups/identityiqPlugin_postinit_$F.dump identityiqPlugin
+sudo ls -lh /backups
+
+2. Entrar a la UI por túnel SSH
+
+El 8080 todavía no está abierto en el firewall, así que entramos como en QA:
+
+En PuTTY, en la sesión de INF01: Connection → SSH → Tunnels. Source port 8080, Destination 127.0.0.1:8080, Add. Guarda la sesión y reconéctate.
+En el navegador: http://localhost:8080/identityiq, con http:// escrito. Si no, el navegador lo cambia a https y falla.
+Entra con spadmin / admin.
+Cambia esa contraseña de inmediato (menú del usuario arriba a la derecha → Preferences, o Identity Warehouse → spadmin) y guárdala en el gestor de contraseñas del banco. Nunca en la guía.
+
+3. Revisar los dos nodos
+
+Ya dentro, ve a Debug (http://localhost:8080/identityiq/debug) → Object Browser → clase Server. Deben aparecer PVL-Q2IGASINF00 y PVL-Q2IGASINF01; esos son los nombres que usaremos para repartir los servicios.
+
+Después, en INF01, abre la consola y exporta los dos servicios que hay que limitar a INF01:
+
+bash
+sudo -u tomcat /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin/iiq console
+get ServiceDefinition Task
+get ServiceDefinition Request
+quit
+
+Pégame el XML que salga y te regreso los dos listos para importar, con hosts = PVL-Q2IGASINF01. Así solo el Back corre agregaciones, refresh y provisioning.
+
+Una nota antes de dar de alta aplicaciones: init-lcm.xml también cargó los IdentityTriggers de RapidSetup y de LCM (Joiner, Leaver, Mover). En cuanto conectemos AD, Google e Intelexion, hay que confirmar que estén deshabilitados para que no provisionen nada solos en producción. Lo revisamos en ese paso.
+
+Mándame:
+
+el ls -lh /backups;
+si entraste a la UI y cambiaste el password;
+los nombres de los Server;
+el XML de los dos ServiceDefinition.
