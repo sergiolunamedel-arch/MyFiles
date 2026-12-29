@@ -1,0 +1,29 @@
+[slunam@PVL-Q2IGASINF00 ~]$ sudo systemctl enable --now tomcat
+Created symlink /etc/systemd/system/multi-user.target.wants/tomcat.service → /et                                                                             c/systemd/system/tomcat.service.
+[slunam@PVL-Q2IGASINF00 ~]$ sudo systemctl status tomcat --no-pager | head -5
+● tomcat.service - Apache Tomcat 10.1 (IdentityIQ 9.0)
+     Loaded: loaded (/etc/systemd/system/tomcat.service; enabled; preset: disabl                                                                             ed)
+     Active: active (running) since Tue 2026-12-29 11:33:58 CST; 4s ago
+    Process: 531201 ExecStart=/opt/sailpoint/tomcat/bin/startup.sh (code=exited,                                                                              status=0/SUCCESS)
+   Main PID: 531208 (java)
+[slunam@PVL-Q2IGASINF00 ~]$ sudo tail -f /IGAS_logs/tomcat/catalina.out
+29-Dec-2026 11:33:58.391 INFO [main] org.apache.catalina.startup.VersionLoggerLi                                                                             stener.log Command line argument: --add-exports=java.naming/com.sun.jndi.ldap=AL                                                                             L-UNNAMED
+29-Dec-2026 11:33:58.392 INFO [main] org.apache.catalina.startup.VersionLoggerLi                                                                             stener.log Command line argument: -Dcatalina.base=/opt/sailpoint/tomcat
+29-Dec-2026 11:33:58.392 INFO [main] org.apache.catalina.startup.VersionLoggerLi                                                                             stener.log Command line argument: -Dcatalina.home=/opt/sailpoint/tomcat
+29-Dec-2026 11:33:58.392 INFO [main] org.apache.catalina.startup.VersionLoggerLi                                                                             stener.log Command line argument: -Djava.io.tmpdir=/opt/sailpoint/tomcat/temp
+29-Dec-2026 11:33:58.393 INFO [main] org.apache.catalina.core.AprLifecycleListen                                                                             er.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL wa                                                                             s not found on the java.library.path: [/usr/java/packages/lib:/usr/lib64:/lib64:                                                                             /lib:/usr/lib]
+29-Dec-2026 11:33:58.562 INFO [main] org.apache.coyote.AbstractProtocol.init Ini                                                                             tializing ProtocolHandler ["http-nio-8080"]
+29-Dec-2026 11:33:58.576 INFO [main] org.apache.catalina.startup.Catalina.load S                                                                             erver initialization in [343] milliseconds
+29-Dec-2026 11:33:58.603 INFO [main] org.apache.catalina.core.StandardService.st                                                                             artInternal Starting service [Catalina]
+29-Dec-2026 11:33:58.604 INFO [main] org.apache.catalina.core.StandardEngine.sta                                                                             rtInternal Starting Servlet engine: [Apache Tomcat/10.1.63]
+29-Dec-2026 11:33:58.610 INFO [main] org.apache.catalina.startup.HostConfig.depl                                                                             oyDirectory Deploying web application directory [/opt/sailpoint/tomcat/webapps/i                                                                             dentityiq]
+29-Dec-2026 11:34:18.422 INFO [main] org.apache.catalina.startup.HostConfig.depl                                                                             oyDirectory Deployment of web application directory [/opt/sailpoint/tomcat/webap                                                                             ps/identityiq] has finished in [19,811] ms
+29-Dec-2026 11:34:18.425 INFO [main] org.apache.coyote.AbstractProtocol.start St                                                                             arting ProtocolHandler ["http-nio-8080"]
+29-Dec-2026 11:34:18.450 INFO [main] org.apache.catalina.startup.Catalina.start                                                                              Server startup in [19873] milliseconds
+^C
+[slunam@PVL-Q2IGASINF00 ~]$ curl -I http://localhost:8080/identityiq
+HTTP/1.1 302
+Location: /identityiq/
+Date: Tue, 29 Dec 2026 17:34:33 GMT
+
+[slunam@PVL-Q2IGASINF00 ~]$
