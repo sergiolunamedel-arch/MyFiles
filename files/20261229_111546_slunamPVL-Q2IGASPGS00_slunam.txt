@@ -1,0 +1,29 @@
+
+[slunam@PVL-Q2IGASPGS00 ~]$ slunam
+-bash: slunam: command not found
+[slunam@PVL-Q2IGASPGS00 ~]$ cd /tmp
+[slunam@PVL-Q2IGASPGS00 tmp]$ sudo -u postgres psql -p 54775 -c "ALTER SYSTEM SET max_connections = 200;" -c "ALTER SYSTEM SET shared_buffers = '4GB';" -c "ALTER SYSTEM SET effective_cache_size = '10GB';"
+[sudo] password for slunam:
+ALTER SYSTEM
+ALTER SYSTEM
+ALTER SYSTEM
+[slunam@PVL-Q2IGASPGS00 tmp]$ sudo systemctl restart postgresql-18
+[slunam@PVL-Q2IGASPGS00 tmp]$ sudo systemctl status postgresql-18 --no-pager | head -3
+● postgresql-18.service - PostgreSQL 18 database server
+     Loaded: loaded (/usr/lib/systemd/system/postgresql-18.service; enabled; preset: disabled)
+    Drop-In: /etc/systemd/system/postgresql-18.service.d
+[slunam@PVL-Q2IGASPGS00 tmp]$ sudo -u postgres psql -p 54775 -c "show max_connections;" -c "show shared_buffers;" -c "show effective_cache_size;"
+ max_connections
+-----------------
+ 200
+(1 row)
+
+ shared_buffers
+----------------
+ 4GB
+(1 row)
+
+ effective_cache_size
+----------------------
+ 10GB
+(1 row)
