@@ -1,4 +1,0 @@
-id tomcat
-getent passwd tomcat
-chronyc sources
-timedatectl | grep synchronized
