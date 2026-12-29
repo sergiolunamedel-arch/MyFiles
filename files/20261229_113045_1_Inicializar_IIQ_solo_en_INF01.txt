@@ -1,0 +1,31 @@
+1. Inicializar IIQ: solo en INF01, una sola vez
+
+bash
+sudo -u tomcat /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin/iiq console
+
+En el prompt >:
+
+import init.xml
+
+Tarda varios minutos. Debe volver al > sin ningún Exception. Después:
+
+import init-lcm.xml
+quit
+
+Si aparece un Exception, no sigas y mándame las últimas 20 líneas.
+
+2. Arrancar Tomcat: primero INF01, después INF00
+
+bash
+sudo systemctl enable --now tomcat
+sudo systemctl status tomcat --no-pager | head -5
+sudo tail -f /IGAS_logs/tomcat/catalina.out
+
+Espera Server startup in [...] milliseconds, sal con Ctrl+C y prueba:
+
+bash
+curl -I http://localhost:8080/identityiq
+
+Debe responder HTTP/1.1 302.
+
+Mándame cómo terminaron los dos import y el curl de cada nodo.
