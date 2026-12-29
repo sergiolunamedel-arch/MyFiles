@@ -1,0 +1,16 @@
+cd /opt/sailpoint/staging
+ls -lh
+sha256sum identityiq-9.0.zip
+unzip -q identityiq-9.0.zip -d identityiq-9.0
+ls identityiq-9.0
+
+El sha256sum debe dar a3b44a83582e1d174fd770cee4a1775e0b200a0a8b1c7a259883b61c0c079286, igual que en INF00. Ese dato también faltaba en la bitácora. Si no coincide, no sigas y vuelve a subir el zip.
+
+Si el ls muestra database  doc  identityiq.war  integration, despliega el WAR:
+
+bash
+sudo unzip -q /opt/sailpoint/staging/identityiq-9.0/identityiq.war -d /opt/sailpoint/tomcat/webapps/identityiq
+sudo chmod +x /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin/iiq
+sudo ls /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin
+
+Después sigue con el paso 5 (tomcat.service y la memoria de 8G/16G en INF01) y con el chown.
