@@ -1,8 +1,0 @@
-[slunam@QVL-M0SLPOSIU00 ~]$ free -g
-               total        used        free      shared  buff/cache   available
-Mem:               5           1           1           0           2           3
-Swap:              1           0           1
-[slunam@QVL-M0SLPOSIU00 ~]$ grep -n '' /dev/null
-[slunam@QVL-M0SLPOSIU00 ~]$
-
-
