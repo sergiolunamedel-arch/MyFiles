@@ -1,0 +1,27 @@
+Ahora sí corre el paso 6: el usuario tomcat ya existe. En INF00 y en INF01:
+
+bash
+id tomcat
+sudo chown -R tomcat:tomcat /opt/sailpoint/tomcat /IGAS_logs/tomcat
+sudo systemctl daemon-reload
+sudo ls -la /opt/sailpoint/tomcat
+sudo ls -la /IGAS_logs/tomcat
+sudo -u tomcat /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin/iiq version
+id tomcat debe dar 984 en los dos nodos.
+Los ls deben mostrar tomcat tomcat como dueño.
+iiq version puede quejarse de la base de datos, que todavía no existe. Lo importante es que no salga Permission denied ni java: command not found.
+Todavía no arranques Tomcat (systemctl start). Primero va la base de datos y iiq.properties.
+
+Después sigue la base de datos en PVL-Q2IGASPGS00 (10.52.4.119). Para arrancar necesito dos cosas:
+
+El motor: ¿MySQL 8.4 o PostgreSQL? 9.0 trae script para los dos. Si nadie lo ha decidido, MySQL 8.4 es la opción con menos riesgo, porque es lo mismo que QA y ya conocemos sus problemas. Si Infra preparó ese servidor pensando en PostgreSQL (el nombre "PGS" lo sugiere), pregúntales antes.
+Entra a PGS00 y mándame esto:
+bash
+cat /etc/redhat-release
+df -h
+sudo -l
+getenforce
+rpm -qa | grep -iE 'mysql|postgres|mariadb'
+timedatectl | grep synchronized
+
+Si puedes, mándame también los tres comandos de la hora que te pedí para INF00. Así anotamos qué dejó Infra para la sincronización.
