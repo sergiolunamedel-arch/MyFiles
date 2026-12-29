@@ -1,0 +1,34 @@
+3. Abrir pg_hba.conf a los usuarios de IIQ
+
+bash
+sudo cp -p /postgresdata/pg_hba.conf /postgresdata/pg_hba.conf.antes-iiq
+sudo sed -i '/^local\s\+all\s\+all\s\+peer/i local   identityiq,identityiqah,identityiqPlugin   identityiq,identityiqah,identityiqPlugin   scram-sha-256' /postgresdata/pg_hba.conf
+sudo tee -a /postgresdata/pg_hba.conf <<'EOF'
+host    identityiq,identityiqah,identityiqPlugin   identityiq,identityiqah,identityiqPlugin   10.52.4.116/32   scram-sha-256
+host    identityiq,identityiqah,identityiqPlugin   identityiq,identityiqah,identityiqPlugin   10.52.4.117/32   scram-sha-256
+EOF
+sudo grep -vE '^\s*(#|$)' /postgresdata/pg_hba.conf
+cd /tmp
+sudo -u postgres psql -p 54775 -c "select pg_reload_conf();" -c "select line_number, error from pg_hba_file_rules where error is not null;"
+La línea local identityiq... debe quedar antes de local all all peer.
+Las dos host de .116 y .117 deben quedar al final.
+La última consulta debe salir con 0 rows, es decir, sin errores de sintaxis.
+
+4. Crear bases y tablas
+
+bash
+cd /tmp
+sudo -u postgres psql -p 54775 -v ON_ERROR_STOP=1 -f /tmp/iiq90.sql > /tmp/iiq90.log 2>&1; echo "salida: $?"
+Te va a pedir tres veces la contraseña, una por cada \connect (identityiq, identityiqah, identityiqPlugin). Teclea la misma que en el paso 2.
+salida: 0 significa que todo corrió. Con cualquier otro número se detuvo en el primer error. En ese caso, mándame tail -20 /tmp/iiq90.log.
+
+5. Verificar y borrar el script con contraseña
+
+bash
+grep -ci error /tmp/iiq90.log
+sudo -u postgres psql -p 54775 -c "\l" -c "\du"
+sudo -u postgres psql -p 54775 -d identityiq -c "select count(*) from information_schema.tables where table_schema='identityiq';"
+sudo shred -u /tmp/iiq90.sql
+rm -f /tmp/create_identityiq_tables-9.0.postgresql
+
+Deben aparecer las bases identityiq, identityiqah e identityiqPlugin, y los tres roles.
