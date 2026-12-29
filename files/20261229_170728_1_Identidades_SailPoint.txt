@@ -1,0 +1,20 @@
+1. Identidades (SailPoint)
+Qué se hizo bien: QA quedó funcionando con AD, Google Workspace, Intelexion y login de Okta. Ya probamos el desbloqueo de cuentas y funciona. Producción nueva arrancó directo en la versión 9.0.
+Qué no se hizo bien / aprendizajes: el plan era salir el 30 de septiembre y no llegamos. Dependemos de redes, Okta, AD e Infra, hay que pedir accesos desde el inicio.
+Qué quedó pendiente: terminar producción, subir QA a 9.0 y liberar desbloqueo y cambio de contraseña en autoservicio.
+2. Seguridad en desarrollo (ScannerBase)
+Qué se hizo bien: los devs ya escanean por su cuenta SCA, SAST y secretos desde un solo programa. Los hallazgos críticos y altos generan su ticket en ServiceNow producción.
+Qué no se hizo bien / aprendizajes: tenemos aplicaciones de más de 15 años donde remediar es muy difícil. Encontrar las vulnerabilidades ya no es el problema, el reto es corregirlas. También detectamos y corregimos fallas de la herramienta que podían mezclar resultados entre aplicaciones o aprobar un escaneo fallido.
+Qué quedó pendiente: integrar muy pronto el resto de los servicios (web, APIs, contenedores e IaC), volver a escanear las aplicaciones y liberar la versión unificada con Tenable, con triage remoto y métricas.
+3. Vulnerabilidades (Tenable / Nessus)
+Qué se hizo bien: lanzamos escaneos desde un solo lugar, sin entrar a los tres Nessus Manager y luego a Security Center. Cada escaneo genera su ticket en ServiceNow y queda documentado.
+Qué no se hizo bien / aprendizajes: empezamos por Tenable en la nube, que no llega a los servidores internos. Debimos validar la arquitectura antes.
+Qué quedó pendiente: entregar el software al equipo que lo va a usar y pasar la operación a la versión unificada con ScannerBase.
+4. Certificados
+Qué se hizo bien: desarrollamos CertDiscovery y decidimos no irnos por Venafi, con lo que evitamos ese costo de licencia. También revisamos el manual de cifrado y propusimos correcciones.
+Qué no se hizo bien / aprendizajes: la prueba de Venafi encontró muy pocos certificados en los segmentos escaneados. Probar antes de comprar nos ayudó a decidir.
+Qué quedó pendiente: escanear toda la compañía, cubrir nube y después automatizar renovación e instalación.
+5. Equipo
+Qué se hizo bien: pasamos a ser Seguridad de Plataformas y Raúl se integró en septiembre.
+Qué no se hizo bien / aprendizajes: nos faltó documentar y compartir más el conocimiento dentro del equipo.
+Qué quedó pendiente: repartir mejor la operación entre los dos.
