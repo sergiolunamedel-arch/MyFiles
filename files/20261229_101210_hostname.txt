@@ -1,0 +1,7 @@
+hostname
+cat /etc/redhat-release
+df -h
+sudo -l
+getenforce
+rpm -qa | grep -iE 'mysql|postgres|mariadb'
+timedatectl | grep synchronized
