@@ -1,0 +1,91 @@
+1. Archivos a subir (WinSCP, modo Binary, a /opt/sailpoint/staging en INF00 e INF01)
+
+De https://tomcat.apache.org/download-10.cgi, sección Core, baja estos dos archivos de la versión 10.1 más reciente:
+
+apache-tomcat-10.1.XX.tar.gz
+su apache-tomcat-10.1.XX.tar.gz.sha512 (el link "sha512" junto al tar.gz)
+
+Verifica la descarga (debe decir OK):
+
+bash
+cd /opt/sailpoint/staging
+sha512sum -c apache-tomcat-10.1.*.tar.gz.sha512
+
+2. Expandir Tomcat (en los dos nodos)
+
+bash
+TC=$(ls /opt/sailpoint/staging/apache-tomcat-10.1.*.tar.gz)
+echo $TC
+sudo mkdir -p /opt/sailpoint/tomcat
+sudo tar xzf "$TC" -C /opt/sailpoint/tomcat --strip-components=1
+sudo bash -c 'chmod +x /opt/sailpoint/tomcat/bin/*.sh'
+sudo bash -c 'ls -la /opt/sailpoint/tomcat/bin/*.sh'
+
+El bash -c va porque el comodín *.sh no se expande dentro de una carpeta sin permisos (problema de QA, 4.2).
+
+3. Logs a /IGAS_logs y quitar las apps de ejemplo
+
+bash
+sudo mkdir -p /IGAS_logs/tomcat
+sudo rm -rf /opt/sailpoint/tomcat/logs
+sudo ln -s /IGAS_logs/tomcat /opt/sailpoint/tomcat/logs
+sudo rm -rf /opt/sailpoint/tomcat/webapps/ROOT /opt/sailpoint/tomcat/webapps/docs /opt/sailpoint/tomcat/webapps/examples /opt/sailpoint/tomcat/webapps/manager /opt/sailpoint/tomcat/webapps/host-manager
+sudo ls -la /opt/sailpoint/tomcat /opt/sailpoint/tomcat/webapps
+
+4. Desplegar el WAR de IdentityIQ 9.0 (en los dos nodos; en INF01 expande antes el zip con unzip -q identityiq-9.0.zip -d identityiq-9.0)
+
+bash
+sudo mkdir -p /opt/sailpoint/tomcat/webapps/identityiq
+sudo unzip -q /opt/sailpoint/staging/identityiq-9.0/identityiq.war -d /opt/sailpoint/tomcat/webapps/identityiq
+sudo chmod +x /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin/iiq
+sudo ls /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin
+
+Se usa unzip -d en vez de jar -xvf: el JDK headless no trae jar, y así no importa en qué carpeta estés parado (problema de QA, 6.1).
+
+5. Servicio systemd (en los dos nodos; no arrancarlo todavía)
+
+bash
+sudo tee /etc/systemd/system/tomcat.service <<'EOF'
+[Unit]
+Description=Apache Tomcat 10.1 (IdentityIQ 9.0)
+After=network.target
+
+[Service]
+Type=forking
+Environment=JAVA_HOME=/usr/lib/jvm/jre-17-openjdk
+Environment=CATALINA_PID=/opt/sailpoint/tomcat/temp/tomcat.pid
+Environment=CATALINA_HOME=/opt/sailpoint/tomcat
+Environment=CATALINA_BASE=/opt/sailpoint/tomcat
+Environment="CATALINA_OPTS=-Xms4G -Xmx8G -server -XX:+UseG1GC --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED"
+ExecStart=/opt/sailpoint/tomcat/bin/startup.sh
+ExecStop=/opt/sailpoint/tomcat/bin/shutdown.sh
+User=tomcat
+Group=tomcat
+RestartSec=10
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+EOF
+ls -l /usr/lib/jvm/jre-17-openjdk/bin/java
+Las comillas en CATALINA_OPTS son obligatorias (problema de QA, 4.3).
+El 'EOF' con comillas evita que bash cambie nada dentro del bloque.
+JAVA_HOME apunta al enlace estable jre-17-openjdk, que sigue funcionando cuando dnf actualice Java.
+El ls del final tiene que mostrar el archivo java.
+
+Solo en INF01 (el que corre las tareas), sube la memoria:
+
+bash
+sudo sed -i 's/-Xms4G -Xmx8G/-Xms8G -Xmx16G/' /etc/systemd/system/tomcat.service
+grep CATALINA_OPTS /etc/systemd/system/tomcat.service
+
+6. Cuando exista el usuario tomcat (lo dejo listo, no lo corras todavía)
+
+bash
+id tomcat
+sudo chown -R tomcat:tomcat /opt/sailpoint/tomcat /IGAS_logs/tomcat
+sudo systemctl daemon-reload
+
+El arranque va hasta después de configurar iiq.properties contra la base de datos.
+
+Mándame la salida de los ls de los pasos 2 al 5, de los dos nodos.
