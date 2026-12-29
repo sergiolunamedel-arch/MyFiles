@@ -1,0 +1,28 @@
+1. Ajustar memoria y conexiones de PostgreSQL (PGS00)
+
+Uso ALTER SYSTEM, que escribe en postgresql.auto.conf y no toca el postgresql.conf que dejó Infra:
+
+bash
+cd /tmp
+sudo -u postgres psql -p 54775 -c "ALTER SYSTEM SET max_connections = 200;" -c "ALTER SYSTEM SET shared_buffers = '4GB';" -c "ALTER SYSTEM SET effective_cache_size = '10GB';"
+sudo systemctl restart postgresql-18
+sudo systemctl status postgresql-18 --no-pager | head -3
+sudo -u postgres psql -p 54775 -c "show max_connections;" -c "show shared_buffers;" -c "show effective_cache_size;"
+
+Debe quedar active (running) y mostrar 200, 4GB y 10GB.
+
+2. Probar la conexión al puerto desde INF00 e INF01
+
+bash
+timeout 5 bash -c '</dev/tcp/10.52.4.119/54775' && echo ABIERTO || echo CERRADO
+
+3. Ver qué trae iiq.properties para PostgreSQL (INF00)
+
+bash
+sudo grep -n -i -E 'postgres|^dataSource|^pluginsDataSource|^dataSourceAccessHistory|dialect|driverDelegate' /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/classes/iiq.properties
+
+Con esto armo los cambios exactos de iiq.properties: URL, driver, usuarios, contraseña cifrada y dialecto de PostgreSQL con el puerto 54775.
+
+4. Driver JDBC: cuando subas el postgresql-42.7.x.jar a /opt/sailpoint/staging de los dos nodos, avísame y lo copiamos a WEB-INF/lib.
+
+Mándame la salida de los pasos 1, 2 y 3.
