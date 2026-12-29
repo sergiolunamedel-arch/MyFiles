@@ -1,0 +1,72 @@
+1. Driver JDBC a WEB-INF/lib
+
+bash
+sudo cp /opt/sailpoint/staging/postgresql-42.7.15.jar /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/lib/
+sudo chown tomcat:tomcat /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/lib/postgresql-42.7.15.jar
+sudo ls -l /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/lib/ | grep -iE 'postgres|mysql'
+
+2. Cambiar iiq.properties de MySQL a PostgreSQL
+
+Primero un respaldo:
+
+bash
+F=/opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/classes/iiq.properties
+sudo cp -p $F /var/tmp/iiq.properties.fabrica-9.0
+
+Después los cambios. Se aplican por nombre de propiedad, no por número de línea:
+
+bash
+sudo sed -i \
+ -e 's|^dataSource\.url=.*|dataSource.url=jdbc:postgresql://10.52.4.119:54775/identityiq|' \
+ -e 's|^dataSource\.driverClassName=.*|dataSource.driverClassName=org.postgresql.Driver|' \
+ -e 's|^sessionFactory\.hibernateProperties\.hibernate\.dialect=.*|sessionFactory.hibernateProperties.hibernate.dialect=sailpoint.persistence.PostgreSQL10Dialect|' \
+ -e 's|^#scheduler\.quartzProperties\.org\.quartz\.jobStore\.driverDelegateClass=org\.quartz\.impl\.jdbcjobstore\.PostgreSQLDelegate|scheduler.quartzProperties.org.quartz.jobStore.driverDelegateClass=org.quartz.impl.jdbcjobstore.PostgreSQLDelegate|' \
+ -e 's|^pluginsDataSource\.url=.*|pluginsDataSource.url=jdbc:postgresql://10.52.4.119:54775/identityiqPlugin|' \
+ -e 's|^pluginsDataSource\.driverClassName=.*|pluginsDataSource.driverClassName=org.postgresql.Driver|' \
+ -e 's|^dataSourceAccessHistory\.url=.*|dataSourceAccessHistory.url=jdbc:postgresql://10.52.4.119:54775/identityiqah|' \
+ -e 's|^dataSourceAccessHistory\.driverClassName=.*|dataSourceAccessHistory.driverClassName=org.postgresql.Driver|' \
+ -e 's|^sessionFactoryAccessHistory\.hibernateProperties\.hibernate\.dialect=.*|sessionFactoryAccessHistory.hibernateProperties.hibernate.dialect=sailpoint.persistence.PostgreSQL10Dialect|' \
+ -e 's|^pluginsDataSource\.maxTotal=.*|pluginsDataSource.maxTotal=20|' \
+ -e 's|^dataSourceAccessHistory\.maxTotal=.*|dataSourceAccessHistory.maxTotal=20|' \
+ $F
+
+Bajo los pools de plugins y access history a 20 por una cuenta: con 2 nodos × (50 + 20 + 20) salen 180 conexiones como máximo, que caben en las 200 de PostgreSQL. Con 50 en los tres pools serían 300.
+
+3. Contraseña cifrada
+
+Tecleas la contraseña en un prompt oculto, igual que en PGS00. Tiene que ser la misma que pusiste ahí.
+
+bash
+read -rs -p "Password usuarios IIQ: " P; echo
+ENC=$(sudo -u tomcat /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin/iiq encrypt "$P" | tail -1)
+unset P
+echo "$ENC"
+
+El echo debe mostrar algo que empiece con 1:ACP:. Si no, no sigas y mándame lo que salió. Si salió bien:
+
+bash
+sudo sed -i \
+ -e "s|^dataSource\.password=.*|dataSource.password=${ENC}|" \
+ -e "s|^pluginsDataSource\.password=.*|pluginsDataSource.password=${ENC}|" \
+ -e "s|^dataSourceAccessHistory\.password=.*|dataSourceAccessHistory.password=${ENC}|" \
+ $F
+unset ENC
+
+4. Verificar
+
+bash
+sudo grep -nE '^(dataSource|pluginsDataSource|dataSourceAccessHistory)\.(url|driverClassName|username|password|maxTotal)=|^[a-zA-Z].*(dialect|driverDelegateClass)=' $F
+sudo grep -n -i mysql $F | grep -v ':#'
+El primer grep debe mostrar las 3 URL con postgresql://10.52.4.119:54775, los 3 drivers org.postgresql.Driver, los 2 dialectos PostgreSQL10Dialect, el PostgreSQLDelegate y los 3 passwords con el mismo 1:ACP:....
+El segundo no debe mostrar nada, es decir, ninguna línea activa de MySQL.
+
+5. Probar la conexión
+
+bash
+sudo -u tomcat /opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/bin/iiq console
+Si llega al prompt >, la conexión funciona. Escribe quit.
+No importes nada todavía. El import init.xml se hace una sola vez, desde INF01.
+
+Pendiente de seguridad para antes de dar de alta las aplicaciones: estos passwords usan la llave de cifrado de fábrica (1:ACP:), igual que QA. Para producción hay que crear un keystore propio, el mismo en los dos nodos, antes de guardar las credenciales de AD, Google e Intelexion. Volver a cifrar los 3 passwords de la base después es fácil. Lo anoto en pendientes, junto con TLS entre IIQ y PostgreSQL (hoy va sin cifrar, igual que en QA).
+
+Mándame la salida de los pasos 1, 4 y 5.
