@@ -1,0 +1,2 @@
+F=/opt/sailpoint/tomcat/webapps/identityiq/WEB-INF/classes/iiq.properties
+sudo diff /var/tmp/iiq.properties.fabrica-9.0 $F
