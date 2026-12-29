@@ -1,0 +1,3 @@
+[slunam@PVL-Q2IGASINF01 staging]$ sudo mkdir -p /opt/sailpoint/tomcat/webapps/identityiq
+[slunam@PVL-Q2IGASINF01 staging]$ sudo unzip -q /opt/sailpoint/staging/identityiq-9.0/identityiq.war -d /opt/sailpoint/tomcat/webapps/identityiq
+unzip:  cannot find or open /opt/sailpoint/staging/identityiq-9.0/identityiq.war, /opt/sailpoint/staging/identityiq-9.0/identityiq.war.zip or /opt/sailpoint/staging/identityiq-9.0/identityiq.war.ZIP.
